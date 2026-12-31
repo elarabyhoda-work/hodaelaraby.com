@@ -10,7 +10,7 @@
     whatsapp: "201097295600",
     // The Web app URL of tools/forms-to-gmail.gs (ends in /exec).
     // When set, every form, booking, receipt and order is emailed to that Google account.
-    formEndpoint: "",
+    formEndpoint: "https://script.google.com/macros/s/AKfycbziTQB8F1IcT4y7WE0gGJpbf25aUho10xY9S2ebB2CZ0S9vYZ--g1AJfLEWXRb0yN1K/exec",
     email: "", // public contact email, shown in the footer when set
     instagram: "",
     // Bank transfer / InstaPay details. Payment instructions stay hidden until this is set and the offering has a fee.
