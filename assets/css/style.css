@@ -558,15 +558,16 @@ details.acc .acc-body { padding: 0 0 24px; color: var(--ink-soft); max-width: 72
 .flow-week p { color: var(--ink-soft); }
 .flow-week .btn { margin-top: auto; }
 .price-grid h3 { font-size: 2.3rem; }
-.lounge { padding: 0; display: grid; grid-template-columns: 1.1fr 1fr; min-height: 78vh; }
-.lounge-photo { position: relative; min-height: 340px; }
-.lounge-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
-.lounge-body { align-self: center; padding: clamp(32px, 6vw, 88px); max-width: 680px; }
 .photo-card { overflow: hidden; }
 .photo-card > img, .photo-card-word { display: block; width: calc(100% + 2 * clamp(24px, 3vw, 36px)); max-width: none; height: 230px; margin: calc(-1 * clamp(24px, 3vw, 36px)) calc(-1 * clamp(24px, 3vw, 36px)) 24px; object-fit: cover; }
 .photo-card-word { display: grid; place-items: center; background: #cfcdc8; color: #45423e; font-family: var(--serif); font-size: 2rem; }
 .photo-card h2 { font-size: 1.7rem; margin-bottom: .35em; }
-@media (max-width: 900px) { .week-path, .flow-week { grid-template-columns: repeat(2, 1fr); } .week-path { row-gap: 36px; } .lounge { grid-template-columns: 1fr; min-height: 0; } .lounge-photo { min-height: 60vw; } }
+.lounge-banner { padding: 0; }
+.lounge-banner img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; object-position: 50% 45%; }
+.lounge-intro { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.lounge-intro > img { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+@media (max-width: 900px) { .week-path, .flow-week { grid-template-columns: repeat(2, 1fr); } .week-path { row-gap: 36px; } .lounge-intro { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .prog-hero, .quest-body { grid-template-columns: 1fr; } .prog-hero .arch { justify-self: center; max-width: 320px; } .mirror-title { margin-top: -40px; } .flow-photo img { max-height: 380px; border-radius: 18px 110px 18px 18px; } }
 @media (max-width: 420px) { .week-path { grid-template-columns: 1fr; } }
 
