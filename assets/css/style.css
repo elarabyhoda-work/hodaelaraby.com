@@ -538,8 +538,10 @@ details.acc .acc-body { padding: 0 0 24px; color: var(--ink-soft); max-width: 72
 .facts strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; color: var(--clay-dark); }
 .facts span { color: var(--ink-soft); font-size: .96rem; }
 .week-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.week-path li { position: relative; padding: 34px 0 0; border-top: 2px dashed var(--gold); }
-.week-path li::before { content: ""; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--clay); }
+.week-path > li { position: relative; padding: 34px 0 0; border-top: 2px dashed var(--gold); }
+.week-path > li::before { content: ""; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--clay); }
+.week-path ul { margin: 16px 0 0; padding-left: 1.1em; color: var(--ink-soft); font-size: .94rem; }
+.week-path ul li { margin-bottom: 8px; }
 .week-path h3 { margin: .2em 0 .25em; }
 .week-path p { margin: 0; color: var(--ink-soft); }
 .quest-head h1 { max-width: none; }
