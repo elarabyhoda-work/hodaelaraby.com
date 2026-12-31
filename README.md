@@ -27,4 +27,4 @@ My Account, payment status and orders are stored in the visitor's browser. Confi
 
 ## After changing a style or script file
 
-Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231c`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.
+Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231d`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.

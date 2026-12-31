@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <meta name="theme-color" content="#721927">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231c">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231d">
 </head>
 <body>
 <header id="site-header"></header>
@@ -49,13 +49,17 @@
       <div class="reveal">
         <div class="card">
           <h3>Join the interest list</h3>
-          <form class="form" data-form="interest-embodied-human" data-success-title="Thank you for your interest." data-success="We’ll share the curriculum, entry requirements, schedule and tuition for The Embodied Human when they’re confirmed.">
+          <form class="form" data-form="interest-embodied-human" data-success-title="Thank you so much." data-success="We will contact you soon.">
             <input type="hidden" name="pathway" value="The Embodied Human">
             <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
             <div class="field"><label for="ss-name">Name</label><input id="ss-name" type="text" name="name" required autocomplete="name"><span class="error">Please enter your name.</span></div>
             <div class="field"><label for="ss-email">Email</label><input id="ss-email" type="email" name="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
-            <div class="field"><label for="ss-wa">WhatsApp number (optional)</label><input id="ss-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
-            <div class="field"><label for="ss-hope">What do you hope to learn?</label><textarea id="ss-hope" name="hopes" rows="4"></textarea></div>
+            <div class="field"><label for="ss-wa">WhatsApp number</label><input id="ss-wa" type="tel" name="whatsapp" required autocomplete="tel" pattern="[+0-9٠-٩ \(\)\-]{8,20}" placeholder="+20 …"><span class="error">Please enter a WhatsApp number so we can contact you.</span></div>
+            <div class="field"><label for="ss-before">Have you had a SomaSet™ session with Hoda before?</label><select id="ss-before" name="SomaSet session with Hoda before" required><option value="">Choose an answer…</option><option>Yes</option><option>Not yet</option></select><span class="error">Please choose an answer.</span></div>
+            <div class="field"><label for="ss-know">How familiar are you with somatics?</label><select id="ss-know" name="Familiarity with somatics" required><option value="">Choose an answer…</option><option>It’s new to me</option><option>I’ve read or explored a little</option><option>I have a regular personal practice</option><option>I use it in my professional work</option></select><span class="error">Please choose an answer.</span></div>
+            <div class="field"><label for="ss-study">Have you studied somatics or another body-based approach at another school?</label><select id="ss-study" name="Studied at another school" required><option value="">Choose an answer…</option><option>Yes</option><option>No</option></select><span class="error">Please choose an answer.</span></div>
+            <div class="field"><label for="ss-where">If yes, where did you study, and what was the training? (optional)</label><textarea id="ss-where" name="Previous training" rows="2"></textarea></div>
+            <div class="field"><label for="ss-hope">What do you hope to learn?</label><textarea id="ss-hope" name="hopes" rows="4" required></textarea><span class="error">Please tell us what you hope to learn.</span></div>
             <button class="btn btn-primary" type="submit">Join the interest list</button>
           </form>
         </div>
@@ -69,21 +73,13 @@
         <span class="eyebrow">Womb Wisdom School</span>
         <h2>Study the changing relationship with the feminine body</h2>
         <p class="lead">This planned pathway makes room for the questions women bring to embodiment work, including rhythm, transitions, care, creative expression and their changing relationship with the womb.</p>
-        <p>Register your interest to receive the curriculum, teaching team, prerequisites and qualification details when confirmed.</p>
         <ul class="tags"><li>Rhythm</li><li>Transitions</li><li>Care</li><li>Creative expression</li><li>The womb</li></ul>
       </div>
       <div class="reveal">
         <div class="card clay">
-          <h3>Join the Womb Wisdom Interest List</h3>
-          <form class="form" data-form="interest-womb-wisdom" data-success-title="Thank you for your interest." data-success="We’ll send the curriculum, teaching team, prerequisites and qualification details for Womb Wisdom School when they’re confirmed.">
-            <input type="hidden" name="pathway" value="Womb Wisdom School">
-            <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-            <div class="field"><label for="ww-name">Name</label><input id="ww-name" type="text" name="name" required autocomplete="name"><span class="error">Please enter your name.</span></div>
-            <div class="field"><label for="ww-email">Email</label><input id="ww-email" type="email" name="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
-            <div class="field"><label for="ww-wa">WhatsApp number (optional)</label><input id="ww-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
-            <div class="field"><label for="ww-hope">What do you hope to learn?</label><textarea id="ww-hope" name="hopes" rows="4"></textarea></div>
-            <button class="btn btn-primary" type="submit">Join the Womb Wisdom Interest List</button>
-          </form>
+          <span class="status awaiting">Coming soon</span>
+          <h3 style="margin-top:1rem">Womb Wisdom School</h3>
+          <p>We’re preparing this pathway. Registration isn’t open yet.</p>
         </div>
       </div>
     </div>
@@ -101,16 +97,13 @@
           <div class="card-num">Recorded course</div>
           <h3>The Truth</h3>
           <p data-todo><span class="tbc">[Approved course description, language, lessons and access terms]</span></p>
-          <div class="btn-row">
-            <a class="btn btn-secondary" href="contact.html?topic=Academy" aria-disabled="false">View Course Details</a>
-            <a class="btn-link" href="account.html#learning" data-todo>Continue My Course</a>
-          </div>
+          <span class="status awaiting">Coming soon</span>
         </article>
       </div>
     </div>
   </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/site.js?v=20261231c"></script>
+<script src="assets/js/site.js?v=20261231d"></script>
 </body>
 </html>
