@@ -22,10 +22,13 @@
      DATA — offerings, events, products, articles.
      Fees and details marked null are left off the page, or shown as "We’ll confirm this with you" in the booking flow.
      ------------------------------------------------------------------ */
+  // Hoda’s Google appointment page, used for all private sessions.
+  var SCHEDULER = "https://calendar.app.google/z6FgsQ9U5CGVSR8o6";
+
   var OFFERINGS = [
-    { id: "somaset", cat: "private", name: "SomaSet™ Session", desc: "A guided exploration of a personal question, recurring tension or response", duration: "60 minutes", format: "In person or online", fee: null, mode: "request", bookingUrl: "https://calendar.app.google/z6FgsQ9U5CGVSR8o6", page: "sessions.html#somaset" },
-    { id: "reset", cat: "private", name: "RESET Session", desc: "A quiet, hands-on session with gentle support at the head", duration: "45 minutes", format: "In person", fee: null, mode: "request", page: "sessions.html#reset" },
-    { id: "private-flow", cat: "private", name: "Go With the Flow — One-to-One", desc: "A private movement class shaped around your interests and pace", duration: null, format: null, fee: null, mode: "request", page: "sessions.html#private-flow" },
+    { id: "somaset", cat: "private", name: "SomaSet™ Session", desc: "A guided exploration of a personal question, recurring tension or response", duration: "60 minutes", format: "In person or online", fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#somaset" },
+    { id: "reset", cat: "private", name: "RESET Session", desc: "A quiet, hands-on session with gentle support at the head", duration: "45 minutes", format: "In person", fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#reset" },
+    { id: "private-flow", cat: "private", name: "Go With the Flow — One-to-One", desc: "A private movement class shaped around your interests and pace", duration: null, format: null, fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#private-flow" },
     { id: "sculpt-core", cat: "class", name: "Sunday · Sculpt & Core", desc: "Feet, breath and core support as you balance, shift weight and build strength.", weekday: 0, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
     { id: "flow", cat: "class", name: "Monday · Flow", desc: "Connect one movement to the next at a pace where you can stay present.", weekday: 1, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
     { id: "strength-expand", cat: "class", name: "Wednesday · Strength & Expand", desc: "Effort, reach and stability — where you feel supported and where you brace.", weekday: 3, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
