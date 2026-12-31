@@ -141,7 +141,7 @@
       $("#view-request").href = "account.html?ref=" + encodeURIComponent(booking.ref) + "#bookings";
       setStep(4);
       btn.disabled = false; btn.textContent = "Submit Booking Request";
-    });
+    }, function (err) { U.sendFailed(btn, "Submit Booking Request", err); });
   }
 
   window.USET_PAGE = function () {

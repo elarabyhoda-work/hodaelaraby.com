@@ -107,17 +107,19 @@
       if (f.dataset.receipt) {
         e.preventDefault(); if (!U.validate(f)) return;
         var file = f.querySelector("input[type=file]").files[0];
-        U.send("payment-receipt", { ref: f.dataset.receipt, file: file.name, size: file.size }).then(function () {
+        var btn = f.querySelector('[type="submit"]'), label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
+        U.send("payment-receipt", { ref: f.dataset.receipt, name: U.store.get("profile", {}).name, email: U.store.get("profile", {}).email, file: file.name }, [file]).then(function () {
           update(f.dataset.receipt, { status: "verifying", receipt: file.name, receiptAt: new Date().toISOString() });
           render(); U.toast("Receipt received — awaiting verification.");
-        });
+        }, function (err) { U.sendFailed(btn, label, err); });
       } else if (f.dataset.change) {
         e.preventDefault(); if (!U.validate(f)) return;
         var text = f.querySelector("textarea").value.trim();
-        U.send("change-request", { ref: f.dataset.change, change: text }).then(function () {
+        var btn = f.querySelector('[type="submit"]'), label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
+        U.send("change-request", { ref: f.dataset.change, name: U.store.get("profile", {}).name, email: U.store.get("profile", {}).email, change: text }).then(function () {
           update(f.dataset.change, { changeRequest: text });
           render(); U.toast("Your change request has been sent.");
-        });
+        }, function (err) { U.sendFailed(btn, label, err); });
       }
     });
   };

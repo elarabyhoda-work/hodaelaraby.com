@@ -140,7 +140,7 @@
           '<a class="btn btn-primary" href="account.html#orders">View My Order</a></div>';
         c.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      }, function (err) { U.sendFailed(btn, "Place Order", err); });
     });
   }
 

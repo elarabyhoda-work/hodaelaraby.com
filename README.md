@@ -7,7 +7,7 @@ Static site (HTML/CSS/JS, no build step) built from `website copy.docx`. Upload 
 | Setting | What it does |
 |---|---|
 | `whatsapp` | Digits only, e.g. `201001234567`. Turns on the WhatsApp button and links. |
-| `formEndpoint` | A form service URL (Formspree, Basin, Getform…). Every form, booking request, receipt notice and order is POSTed here as JSON. **Without it, submissions are only saved in the visitor's browser.** |
+| `formEndpoint` | The Web app URL of `tools/forms-to-gmail.gs`, a small Google Apps Script that emails every form, booking, receipt and order (with files) to your Gmail. Set-up steps are at the top of that file. **Without it, submissions are only saved in the visitor's browser.** |
 | `email`, `instagram` | Shown in the footer when set. |
 
 Also in `site.js`:

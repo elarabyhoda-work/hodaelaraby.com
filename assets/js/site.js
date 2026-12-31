@@ -8,8 +8,8 @@
   var CONFIG = {
     // International format, digits only, e.g. "201001234567". Leave "" to hide WhatsApp links.
     whatsapp: "",
-    // Optional: a form endpoint (e.g. Formspree, Basin, Getform) that accepts JSON POSTs.
-    // When set, every form, booking, receipt and order is sent here as well as saved in the browser.
+    // The Web app URL of tools/forms-to-gmail.gs (ends in /exec).
+    // When set, every form, booking, receipt and order is emailed to that Google account.
     formEndpoint: "",
     email: "", // public contact email, shown in the footer when set
     instagram: "",
@@ -68,17 +68,39 @@
     set: function (k, v) { try { localStorage.setItem("uset_" + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
 
-  function send(type, data) {
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve({ name: file.name, type: file.type, content: String(r.result).split(",")[1] || "" }); };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  // Resolves only when the submission was accepted; rejects so the page can ask the visitor to try again.
+  function send(type, data, files) {
     var record = { type: type, data: data, at: new Date().toISOString() };
-    var log = store.get("submissions", []);
-    log.push(record);
-    store.set("submissions", log);
-    if (!CONFIG.formEndpoint) return Promise.resolve(record);
-    return fetch(CONFIG.formEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(Object.assign({ _type: type }, data))
-    }).then(function () { return record; }, function () { return record; });
+    function keep() {
+      var log = store.get("submissions", []);
+      log.push(record);
+      store.set("submissions", log);
+      return record;
+    }
+    if (!CONFIG.formEndpoint) return Promise.resolve(keep());
+    files = files || [];
+    if (files.some(function (f) { return f.size > 10 * 1024 * 1024; })) return Promise.reject(new Error("too-large"));
+    return Promise.all(files.map(readFile)).then(function (list) {
+      // Sent as plain text because Google Apps Script can't answer the browser's check for JSON requests.
+      return fetch(CONFIG.formEndpoint, { method: "POST", body: JSON.stringify({ type: type, data: data, files: list }) });
+    }).then(function (res) { return res.json(); }).then(function (out) {
+      if (!out || !out.ok) throw new Error("not-sent");
+      return keep();
+    });
+  }
+
+  function sendFailed(btn, label, err) {
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+    toast(err && err.message === "too-large" ? "That file is over 10 MB. Please choose a smaller one." : "That didn’t send. Please check your connection and try again.");
   }
 
   function ref(prefix) {
@@ -282,11 +304,12 @@
         var btn = $('[type="submit"]', form), data = formData(form);
         data.page = document.title;
         if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Sending…"; }
-        send(form.dataset.form, data).then(function () {
+        var files = $$('input[type="file"]', form).reduce(function (all, i) { return all.concat(Array.prototype.slice.call(i.files)); }, []);
+        send(form.dataset.form, data, files).then(function () {
           var box = successBox(form.dataset.successTitle || "Thank you.", form.dataset.success || "We’ve received your message and will be in touch soon.");
           form.parentNode.replaceChild(box, form);
           box.focus({ preventScroll: true });
-        });
+        }, function (err) { sendFailed(btn, btn && btn.dataset.label, err); });
       });
     });
   }
@@ -380,7 +403,7 @@
 
   window.USET = {
     CONFIG: CONFIG, OFFERINGS: OFFERINGS, FULL: FULL, CATEGORIES: CATEGORIES, PRODUCTS: PRODUCTS, ARTICLES: ARTICLES,
-    $: $, $$: $$, esc: esc, money: money, store: store, send: send, ref: ref, toast: toast,
+    $: $, $$: $$, esc: esc, money: money, store: store, send: send, sendFailed: sendFailed, ref: ref, toast: toast,
     waLink: waLink, fmtDate: fmtDate, iso: iso, parseISO: parseISO, upcoming: upcoming, bag: bag,
     validate: validate, formData: formData, initForms: initForms, successBox: successBox
   };

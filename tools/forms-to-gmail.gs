@@ -1,0 +1,55 @@
+/**
+ * ŪSET website forms → Gmail.
+ * Runs in your own Google account and emails every website form, with attached files,
+ * to the Gmail account that owns this script. No email address is written here.
+ *
+ * Set-up: script.google.com → New project → paste this file → Deploy → New deployment →
+ * Web app · Execute as: Me · Who has access: Anyone → Deploy → copy the Web app URL (ends in /exec).
+ */
+var MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+function doPost(e) {
+  try {
+    var msg = JSON.parse(e.postData.contents);
+    var data = msg.data || {};
+    var type = clean(msg.type || 'form', 60);
+
+    var lines = Object.keys(data).slice(0, 40).map(function (key) {
+      var value = data[key];
+      if (value === null || value === undefined || value === '') return null;
+      if (typeof value === 'object') value = JSON.stringify(value, null, 2);
+      return clean(key, 60) + ': ' + String(value).slice(0, 5000);
+    }).filter(Boolean);
+
+    var files = (msg.files || []).slice(0, 5).map(function (f) {
+      var bytes = Utilities.base64Decode(f.content);
+      if (bytes.length > MAX_FILE_BYTES) throw new Error('File too large');
+      return Utilities.newBlob(bytes, clean(f.type || 'application/octet-stream', 100), clean(f.name || 'file', 120));
+    });
+
+    var options = { name: 'ŪSET website', attachments: files };
+    var from = String(data.email || data.contact || (data.customer && data.customer.email) || '').trim();
+    if (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(from)) options.replyTo = from;
+
+    var who = clean(data.name || (data.customer && data.customer.name) || from || '', 80);
+    MailApp.sendEmail(
+      Session.getEffectiveUser().getEmail(),
+      'ŪSET website: ' + type + (who ? ' from ' + who : ''),
+      lines.join('\n\n') + '\n\nSent: ' + new Date().toString(),
+      options
+    );
+    return reply({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return reply({ ok: false });
+  }
+}
+
+/** Run this once from the editor to give permission and get a test email. */
+function sendTest() {
+  var result = doPost({ postData: { contents: JSON.stringify({ type: 'test', data: { name: 'Test', message: 'Your website forms can reach this inbox.' } }) } });
+  Logger.log(result.getContent());
+}
+
+function clean(value, max) { return String(value).replace(/[\r\n\t]+/g, ' ').slice(0, max); }
+function reply(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
