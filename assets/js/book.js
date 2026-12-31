@@ -40,11 +40,17 @@
     var o = off(state.offering), el = $("#time-body");
     $("#time-title").textContent = o.name;
     var isFull = U.FULL.indexOf(o.id) !== -1;
-    $("#to-review").classList.toggle("hidden", isFull || o.mode === "interest" || !!o.bookingUrl);
+    var wa = o.wa && U.waLink(o.wa);
+    $("#to-review").classList.toggle("hidden", isFull || o.mode === "interest" || !!o.bookingUrl || !!wa);
 
     if (isFull) { el.innerHTML = waitlistHTML(o); U.initForms(); return; }
     if (o.bookingUrl) {
       el.innerHTML = '<p>See the available times and book directly in Hoda’s calendar. It opens in a new tab.</p><a class="btn btn-primary" href="' + esc(o.bookingUrl) + '" target="_blank" rel="noopener">Choose a Time</a>';
+      return;
+    }
+    if (wa) {
+      var when = [o.dateLabel, o.time ? o.time + " Cairo time" : null].filter(Boolean).join(" · ");
+      el.innerHTML = (when ? "<p><strong>" + esc(when) + "</strong></p>" : "") + '<p>Send us a message on WhatsApp and we’ll reply with the details and confirm your place.</p><a class="btn btn-primary" href="' + esc(wa) + '" target="_blank" rel="noopener">Message ŪSET on WhatsApp</a>';
       return;
     }
     if (o.mode === "interest") { el.innerHTML = interestHTML(o); U.initForms(); return; }

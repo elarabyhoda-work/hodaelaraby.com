@@ -24,3 +24,7 @@ When a policy is ready, also delete its “We’re finalising this section” li
 ## Limits of a static site
 
 My Account, payment status and orders are stored in the visitor's browser. Confirming a booking or verifying a transfer happens on your side (from the `formEndpoint` inbox). A booking system with shared accounts would need a backend.
+
+## After changing a style or script file
+
+Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231a`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.

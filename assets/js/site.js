@@ -7,7 +7,7 @@
      ------------------------------------------------------------------ */
   var CONFIG = {
     // International format, digits only, e.g. "201001234567". Leave "" to hide WhatsApp links.
-    whatsapp: "",
+    whatsapp: "201097295600",
     // The Web app URL of tools/forms-to-gmail.gs (ends in /exec).
     // When set, every form, booking, receipt and order is emailed to that Google account.
     formEndpoint: "",
@@ -29,14 +29,14 @@
     { id: "somaset", cat: "private", name: "SomaSet™ Session", desc: "A guided exploration of a personal question, recurring tension or response", duration: "60 minutes", format: "In person or online", fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#somaset" },
     { id: "reset", cat: "private", name: "RESET Session", desc: "A quiet, hands-on session with gentle support at the head", duration: "45 minutes", format: "In person", fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#reset" },
     { id: "private-flow", cat: "private", name: "Go With the Flow — One-to-One", desc: "A private movement class shaped around your interests and pace", duration: null, format: null, fee: null, mode: "request", bookingUrl: SCHEDULER, page: "sessions.html#private-flow" },
-    { id: "sculpt-core", cat: "class", name: "Sunday · Sculpt & Core", desc: "Feet, breath and core support as you balance, shift weight and build strength.", weekday: 0, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
-    { id: "flow", cat: "class", name: "Monday · Flow", desc: "Connect one movement to the next at a pace where you can stay present.", weekday: 1, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
-    { id: "strength-expand", cat: "class", name: "Wednesday · Strength & Expand", desc: "Effort, reach and stability — where you feel supported and where you brace.", weekday: 3, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
-    { id: "fascia", cat: "class", name: "Thursday · Deep Fascia Release", desc: "Slow movement, gentle engagement and gradually easing off.", weekday: 4, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
+    { id: "sculpt-core", cat: "class", name: "Sunday · Sculpt & Core", desc: "Feet, breath and core support as you balance, shift weight and build strength.", weekday: 0, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Sculpt & Core (Sunday).", page: "programs.html#flow" },
+    { id: "flow", cat: "class", name: "Monday · Flow", desc: "Connect one movement to the next at a pace where you can stay present.", weekday: 1, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Flow (Monday).", page: "programs.html#flow" },
+    { id: "strength-expand", cat: "class", name: "Wednesday · Strength & Expand", desc: "Effort, reach and stability — where you feel supported and where you brace.", weekday: 3, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Strength & Expand (Wednesday).", page: "programs.html#flow" },
+    { id: "fascia", cat: "class", name: "Thursday · Deep Fascia Release", desc: "Slow movement, gentle engagement and gradually easing off.", weekday: 4, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Deep Fascia Release (Thursday).", page: "programs.html#flow" },
     { id: "womans-quest", cat: "women", name: "The Woman’s Quest · Body & Womb Quest", desc: "Weekly women’s circle — conversation, reflection and guided somatic practice.", weekday: 3, time: "6:00–9:00 pm", duration: "3 hours", format: null, fee: null, mode: "weekly", until: "2026-12-31", page: "programs.html#womans-quest" },
     { id: "sacred-lounge", cat: "women", name: "Sacred Lounge", desc: "A free community circle for women. Each gathering has its own invitation.", fee: 0, mode: "interest", page: "programs.html#sacred-lounge" },
     { id: "mirror-mirror", cat: "women", name: "Mirror Mirror Journey", desc: "A guided exploration of feminine archetypes. Dates to be announced.", fee: null, mode: "interest", page: "programs.html#mirror-mirror" },
-    { id: "nubia", cat: "retreat", name: "Nubia Retreat — بيت جدتي", desc: "Five days at Ayu Jidda Nubian House, Aswan.", dates: ["2027-01-09"], dateLabel: "9–13 January 2027", duration: "5 days · 4 nights", format: "Ayu Jidda Nubian House · Aswan, Egypt", fee: null, mode: "fixed", page: "retreats.html#nubia" },
+    { id: "nubia", cat: "retreat", name: "Nubia Retreat — بيت جدتي", desc: "Five days at Ayu Jidda Nubian House, Aswan.", dates: ["2027-01-09"], dateLabel: "9–13 January 2027", duration: "5 days · 4 nights", format: "Ayu Jidda Nubian House · Aswan, Egypt", fee: null, mode: "fixed", wa: "BET GEDDETI. Hello ŪSET, I’d like to request a place on the Nubia Retreat, 9–13 January 2027.", page: "retreats.html#nubia" },
     { id: "sahel", cat: "retreat", name: "Sahel Annual Retreat 2027", desc: "Our fifth edition on Egypt’s North Coast. Dates and venue to be confirmed.", fee: null, mode: "interest", page: "retreats.html#sahel" }
   ];
   // Mark an offering as full (shows the waitlist) by adding its id here.
