@@ -470,3 +470,9 @@ details.acc .acc-body { padding: 0 0 24px; color: var(--ink-soft); max-width: 72
 .schedule-row.has-photo img { display: block; width: 140px; height: auto; border-radius: 999px 999px 10px 10px; }
 .schedule-row.has-photo .day { padding-top: 0; }
 @media (max-width: 720px) { .schedule-row.has-photo { grid-template-columns: 1fr; } .schedule-row.has-photo img { width: 170px; margin-bottom: 8px; } }
+
+/* Interest form on a burgundy background */
+form[data-form="interest-anwar-ramadan"] label:not(.hp) { color: #fff; }
+form[data-form="interest-anwar-ramadan"] :is(input, textarea) { background: var(--paper); color: var(--ink); }
+form[data-form="interest-anwar-ramadan"] .error { color: #ffd9d9; }
+form[data-form="interest-anwar-ramadan"] .btn { background: var(--paper); color: var(--ink); }

@@ -99,6 +99,7 @@
       '<div class="form-row"><div class="field"><label for="i-name">Name</label><input id="i-name" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>' +
       '<div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div></div>' +
       '<div class="field"><label for="i-wa">WhatsApp number (optional)</label><input id="i-wa" name="whatsapp" type="tel" autocomplete="tel"></div>' +
+      '<div class="field"><label for="i-msg">Message (optional)</label><textarea id="i-msg" name="message" rows="3"></textarea></div>' +
       '<button class="btn btn-primary" type="submit">' + (o.id === "sacred-lounge" ? "Reserve My Place" : "Tell Me When Registration Opens") + "</button></form>";
   }
 
@@ -108,6 +109,8 @@
       '<input type="hidden" name="offering" value="' + esc(o.name) + '"><label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>' +
       '<div class="form-row"><div class="field"><label for="w-name">Name</label><input id="w-name" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>' +
       '<div class="field"><label for="w-email">Email</label><input id="w-email" name="email" type="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div></div>' +
+      '<div class="field"><label for="w-wa">WhatsApp number (optional)</label><input id="w-wa" name="whatsapp" type="tel" autocomplete="tel"></div>' +
+      '<div class="field"><label for="w-msg">Message (optional)</label><textarea id="w-msg" name="message" rows="3"></textarea></div>' +
       '<button class="btn btn-primary" type="submit">Join the Waitlist</button></form>';
   }
 

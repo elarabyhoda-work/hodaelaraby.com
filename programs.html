@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <meta name="theme-color" content="#721927">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231b">
 </head>
 <body>
 <header id="site-header"></header>
@@ -96,7 +96,10 @@
           <p data-todo><strong>Next journey:</strong> <span class="tbc">[Confirmed dates, format and fee]</span></p>
           <form class="form" data-form="interest-mirror-mirror" data-success-title="We’ll let you know." data-success="You’ll hear from us as soon as registration for the next Mirror Mirror Journey opens.">
             <input type="hidden" name="interest" value="Mirror Mirror Journey">
-            <div class="field"><label for="mm-email">Email address</label><input id="mm-email" type="email" name="email" required autocomplete="email"><span class="error">Please enter a valid email address.</span></div>
+            <div class="field"><label for="mm-name">Name</label><input id="mm-name" type="text" name="name" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+            <div class="field"><label for="mm-email">Email</label><input id="mm-email" type="email" name="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
+            <div class="field"><label for="mm-wa">WhatsApp number (optional)</label><input id="mm-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
+            <div class="field"><label for="mm-msg">Message (optional)</label><textarea id="mm-msg" name="message" rows="3"></textarea></div>
             <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
             <button class="btn btn-nile" type="submit">Tell Me When Registration Opens</button>
           </form>
@@ -166,10 +169,13 @@
       <div class="reveal">
         <h3 lang="ar" dir="rtl" style="font-size:1.7rem;line-height:1.6">أنوار رمضان — رحلة 21 يوم للعودة للجسد والشفاء المتجسّد — مع هدى العربي</h3>
         <p>A Ramadan journey with an opening gathering before the month begins, 21 days of practice and a closing gathering for reflection and integration.</p>
-        <form class="inline-form" data-form="interest-anwar-ramadan" data-success-title="We’ll be in touch." data-success="You’ll be the first to hear when the next edition of أنوار رمضان opens.">
+        <form class="form" style="max-width:520px" data-form="interest-anwar-ramadan" data-success-title="We’ll be in touch." data-success="You’ll be the first to hear when the next edition of أنوار رمضان opens.">
           <input type="hidden" name="interest" value="Anwar Ramadan">
           <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-          <div class="field"><input type="email" name="email" placeholder="Email address" aria-label="Email address" required autocomplete="email"><span class="error">Please enter a valid email address.</span></div>
+          <div class="field"><label for="ar-name">Name</label><input id="ar-name" type="text" name="name" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+          <div class="field"><label for="ar-email">Email</label><input id="ar-email" type="email" name="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
+          <div class="field"><label for="ar-wa">WhatsApp number (optional)</label><input id="ar-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
+          <div class="field"><label for="ar-msg">Message (optional)</label><textarea id="ar-msg" name="message" rows="3"></textarea></div>
           <button class="btn btn-primary" type="submit">Notify Me About the Next Edition</button>
         </form>
       </div>
@@ -177,6 +183,6 @@
   </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/site.js?v=20261231a"></script>
+<script src="assets/js/site.js?v=20261231b"></script>
 </body>
 </html>
