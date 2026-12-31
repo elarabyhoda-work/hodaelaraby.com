@@ -49,7 +49,7 @@
       return;
     }
     if (wa) {
-      var when = [o.dateLabel, o.time ? o.time + " Cairo time" : null].filter(Boolean).join(" · ");
+      var when = [o.dateLabel, o.time ? o.time + " Cairo time" : null, o.cat === "class" ? o.format : null, o.cat === "class" ? U.money(o.fee) + " drop-in" : null].filter(Boolean).join(" · ");
       el.innerHTML = (when ? "<p><strong>" + esc(when) + "</strong></p>" : "") + '<p>Send us a message on WhatsApp and we’ll reply with the details and confirm your place.</p><a class="btn btn-primary" href="' + esc(wa) + '" target="_blank" rel="noopener">Message ŪSET on WhatsApp</a>';
       return;
     }
