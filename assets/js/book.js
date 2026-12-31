@@ -40,9 +40,13 @@
     var o = off(state.offering), el = $("#time-body");
     $("#time-title").textContent = o.name;
     var isFull = U.FULL.indexOf(o.id) !== -1;
-    $("#to-review").classList.toggle("hidden", isFull || o.mode === "interest");
+    $("#to-review").classList.toggle("hidden", isFull || o.mode === "interest" || !!o.bookingUrl);
 
     if (isFull) { el.innerHTML = waitlistHTML(o); U.initForms(); return; }
+    if (o.bookingUrl) {
+      el.innerHTML = '<p>See the available times and book directly in Hoda’s calendar. It opens in a new tab.</p><a class="btn btn-primary" href="' + esc(o.bookingUrl) + '" target="_blank" rel="noopener">Choose a Time</a>';
+      return;
+    }
     if (o.mode === "interest") { el.innerHTML = interestHTML(o); U.initForms(); return; }
 
     var html = "";
