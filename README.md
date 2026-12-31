@@ -21,10 +21,14 @@ Anything still awaiting approved details (fees, venues, the Constitution text, i
 
 When a policy is ready, also delete its “We’re finalising this section” line in `policies.html`.
 
+## Hidden pages
+
+Essence and Resources are kept but not linked. To bring one back, remove it from `HIDDEN_PAGES` in `site.js`, then delete `data-todo` from the Resources button in `index.html`, the Essence section in `story.html` and the Essence link in `account.js`.
+
 ## Limits of a static site
 
 My Account, payment status and orders are stored in the visitor's browser. Confirming a booking or verifying a transfer happens on your side (from the `formEndpoint` inbox). A booking system with shared accounts would need a backend.
 
 ## After changing a style or script file
 
-Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231e`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.
+Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231f`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.

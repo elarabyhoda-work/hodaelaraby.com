@@ -138,6 +138,10 @@
     wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
   };
 
+  /* Pages kept online but left out of the menu, footer and header. Remove a name to show its links again. */
+  var HIDDEN_PAGES = ["essence.html", "resources.html"];
+  function shown(page) { return HIDDEN_PAGES.indexOf(page) === -1; }
+
   var NAV = [
     { label: "Home", href: "index.html" },
     { label: "About", children: [
@@ -152,7 +156,7 @@
     { label: "Essence", href: "essence.html" },
     { label: "Resources", href: "resources.html" },
     { label: "Contact", href: "contact.html" }
-  ];
+  ].filter(function (n) { return !n.href || shown(n.href); });
 
   function currentPage() {
     var p = location.pathname.split("/").pop() || "index.html";
@@ -177,7 +181,7 @@
         '<a class="logo" href="index.html" aria-label="ŪSET by Hoda El Araby — home"><img class="logo-img" src="assets/img/logo-horizontal.png" alt="ŪSET — Hoda Elaraby" width="135" height="54"></a>' +
         '<nav class="main-nav" id="main-nav" aria-label="Main"><ul>' + items + '</ul><a class="btn btn-primary mobile-book" href="book.html">Book Now</a></nav>' +
         '<div class="header-actions">' +
-          '<a class="icon-btn" href="bag.html" aria-label="Your bag">' + ICONS.bag + '<span class="bag-count" data-count="0">0</span></a>' +
+          (shown("essence.html") ? '<a class="icon-btn" href="bag.html" aria-label="Your bag">' + ICONS.bag + '<span class="bag-count" data-count="0">0</span></a>' : "") +
           '<a class="icon-btn account-link" href="account.html" aria-label="My account">' + ICONS.user + "</a>" +
           '<a class="btn btn-primary btn-book" href="book.html">Book Now</a>' +
           '<button class="icon-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">' + ICONS.menu + "</button>" +
@@ -222,7 +226,7 @@
             '<button class="btn btn-primary" type="submit">Sign Me Up</button></form>' +
         "</div>" +
         '<div><h4>Work with Hoda</h4><ul><li><a href="sessions.html">Private Sessions</a></li><li><a href="programs.html">Programs</a></li><li><a href="programs.html#flow">Class Schedule</a></li><li><a href="retreats.html">Retreats</a></li><li><a href="academy.html">ŪSET Academy</a></li><li><a href="book.html">Book Now</a></li></ul></div>' +
-        '<div><h4>Explore</h4><ul><li><a href="about.html">Meet Hoda</a></li><li><a href="story.html">The Story of ŪSET</a></li><li><a href="method.html">The SomaSet™ Method</a></li><li><a href="essence.html">ŪSET Essence</a></li><li><a href="resources.html">Resources</a></li><li><a href="contact.html">Contact</a></li>' + contactBits.join("") + "</ul></div>" +
+        '<div><h4>Explore</h4><ul><li><a href="about.html">Meet Hoda</a></li><li><a href="story.html">The Story of ŪSET</a></li><li><a href="method.html">The SomaSet™ Method</a></li>' + (shown("essence.html") ? '<li><a href="essence.html">ŪSET Essence</a></li>' : "") + (shown("resources.html") ? '<li><a href="resources.html">Resources</a></li>' : "") + '<li><a href="contact.html">Contact</a></li>' + contactBits.join("") + "</ul></div>" +
         '<div><h4>Policies</h4><ul><li><a href="policies.html#booking">Booking &amp; Cancellation</a></li><li><a href="policies.html#payments">Payments &amp; Refunds</a></li><li><a href="policies.html#shipping">Shipping &amp; Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#terms">Terms of Use</a></li><li><a href="policies.html#scope">About the scope of the work</a></li></ul></div>' +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " ŪSET by Hoda El Araby. All rights reserved.</span><span>SomaSet™ is a trademark of ŪSET.</span></div></div>";

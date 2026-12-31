@@ -89,7 +89,7 @@
             '<ul class="details">' + o.items.map(function (i) { return "<li><strong>" + (i.name === "[Blend name]" ? "ŪSET Essence blend" : esc(i.name)) + "</strong><span>× " + i.qty + "</span></li>"; }).join("") +
             "<li><strong>Delivery</strong><span>" + esc(o.customer.city + ", " + o.customer.country) + "</span></li></ul></div>";
         }).join("")
-      : '<p class="muted">No orders yet. <a href="essence.html">Explore ŪSET Essence</a>.</p>';
+      : '<p class="muted">No orders yet.<span data-todo> <a href="essence.html">Explore ŪSET Essence</a>.</span></p>';
 
     if (focus) { var el = document.getElementById("b-" + focus); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 200); }
   }
