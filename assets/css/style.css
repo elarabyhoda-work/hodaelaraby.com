@@ -476,3 +476,7 @@ form[data-form="interest-anwar-ramadan"] label:not(.hp) { color: #fff; }
 form[data-form="interest-anwar-ramadan"] :is(input, textarea) { background: var(--paper); color: var(--ink); }
 form[data-form="interest-anwar-ramadan"] .error { color: #ffd9d9; }
 form[data-form="interest-anwar-ramadan"] .btn { background: var(--paper); color: var(--ink); }
+
+.photo-strip-4 { grid-template-columns: repeat(4, 1fr); }
+.photo-strip + .photo-strip { margin-top: 14px; }
+@media (max-width: 760px) { .photo-strip-4 { grid-template-columns: repeat(2, 1fr); } .photo-strip + .photo-strip { margin-top: 10px; } }

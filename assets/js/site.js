@@ -33,6 +33,7 @@
     { id: "flow", cat: "class", name: "Monday · Flow", desc: "Connect one movement to the next at a pace where you can stay present.", weekday: 1, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Flow (Monday).", page: "programs.html#flow" },
     { id: "strength-expand", cat: "class", name: "Wednesday · Strength & Expand", desc: "Effort, reach and stability — where you feel supported and where you brace.", weekday: 3, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Strength & Expand (Wednesday).", page: "programs.html#flow" },
     { id: "fascia", cat: "class", name: "Thursday · Deep Fascia Release", desc: "Slow movement, gentle engagement and gradually easing off.", weekday: 4, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", wa: "Hello ŪSET, I’d like to book Go With the Flow: Deep Fascia Release (Thursday).", page: "programs.html#flow" },
+    { id: "thread", cat: "women", name: "The Thread · Unclenched from Jaw to Pelvis", desc: "A four-week somatic journey for women.", dates: ["2027-01-17"], dateLabel: "17 January – 7 February 2027", time: "Sundays, 6:00–9:00 pm", duration: "4 weeks", format: "Hudour, New Cairo", fee: 6000, mode: "fixed", wa: "Hello ŪSET, I’d like to reserve a place in The Thread, 17 January – 7 February 2027.", page: "programs.html#thread" },
     { id: "womans-quest", cat: "women", name: "The Woman’s Quest · Body & Womb Quest", desc: "Weekly women’s circle — conversation, reflection and guided somatic practice.", weekday: 3, time: "6:00–9:00 pm", duration: "3 hours", format: null, fee: null, mode: "weekly", until: "2026-12-31", page: "programs.html#womans-quest" },
     { id: "sacred-lounge", cat: "women", name: "Sacred Lounge", desc: "A free community circle for women. Each gathering has its own invitation.", fee: 0, mode: "interest", page: "programs.html#sacred-lounge" },
     { id: "mirror-mirror", cat: "women", name: "Mirror Mirror Journey", desc: "A guided exploration of feminine archetypes. Dates to be announced.", fee: null, mode: "interest", page: "programs.html#mirror-mirror" },
@@ -45,7 +46,7 @@
   var CATEGORIES = [
     { id: "private", name: "Private session", desc: "SomaSet™, RESET or one-to-one FLOW" },
     { id: "class", name: "Group class", desc: "Go With the Flow — weekly movement" },
-    { id: "women", name: "Women’s gathering", desc: "The Woman’s Quest, Sacred Lounge, Mirror Mirror" },
+    { id: "women", name: "Women’s gathering", desc: "The Thread, The Woman’s Quest, Sacred Lounge, Mirror Mirror" },
     { id: "retreat", name: "Retreat", desc: "Nubia and Sahel" }
   ];
 
