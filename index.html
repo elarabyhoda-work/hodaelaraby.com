@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <meta name="theme-color" content="#721927">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231h">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231i">
 </head>
 <body>
 <header id="site-header"></header>
@@ -170,9 +170,9 @@
 
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/site.js?v=20261231h"></script>
+<script src="assets/js/site.js?v=20261231i"></script>
 <script>
-  /* Launch countdown: the date is in data-launch above (Cairo time). At zero the text changes to "now open". */
+  /* Launch countdown: the date is in data-launch above (Cairo time). At zero the banner stays and the timer becomes a "Register now" button. */
   (function () {
     var box = document.querySelector("[data-launch]"), clock = box.querySelector(".countdown"), end = Date.parse(box.getAttribute("data-launch")), timer;
     function set(u, n) { clock.querySelector('[data-u="' + u + '"]').textContent = u === "d" || n > 9 ? n : "0" + n; }
@@ -182,7 +182,9 @@
         clearInterval(timer);
         clock.hidden = true;
         box.querySelector("[data-launch-text]").textContent = "Registration for ŪSET Academy is now open.";
-        box.querySelector("[data-launch-link]").textContent = "Register now →";
+        var link = box.querySelector("[data-launch-link]");
+        link.textContent = "Register now";
+        link.className = "btn announce-btn";
         return;
       }
       var days = Math.floor(left / 86400);
