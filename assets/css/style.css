@@ -163,7 +163,7 @@ section.tight { padding: clamp(40px, 6vw, 72px) 0; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .hero h1 { margin-bottom: .35em; }
 .hero h1 em { font-style: italic; color: var(--clay); }
-.hero p { max-width: 560px; }
+.hero p { max-width: 560px; text-wrap: balance; }
 @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 380px; margin: 0 auto; order: -1; } }
 
 /* Nubian arch frame — stands in for photography */
