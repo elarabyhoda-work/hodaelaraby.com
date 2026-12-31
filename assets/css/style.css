@@ -503,3 +503,21 @@ form[data-form="interest-anwar-ramadan"] .btn { background: var(--paper); color:
 @media (max-width: 720px) { .photo-duo { gap: 10px; } .photo-duo img { border-radius: 12px; } }
 
 .card > .status { align-self: flex-start; }
+
+/* Mirror Mirror photos and The Thread map */
+.wide-photo { display: block; width: 100%; height: auto; border-radius: 18px; margin-bottom: clamp(32px, 5vw, 56px); }
+.archetypes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: clamp(32px, 5vw, 56px); }
+.archetypes figure { margin: 0; }
+.archetypes img { display: block; width: 100%; height: auto; border-radius: 999px 999px 14px 14px; }
+.archetypes figcaption { margin-top: 12px; text-align: center; font-family: var(--serif); font-size: 1.3rem; color: var(--clay-dark); }
+.thread-map { margin-top: clamp(32px, 5vw, 56px); padding: clamp(28px, 4vw, 52px); border-radius: 18px; background: var(--clay-dark); color: var(--paper); display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 72px); }
+.thread-map h3, .thread-map .eyebrow { color: inherit; }
+.thread-map p { color: inherit; opacity: .88; }
+.thread-map ol { list-style: none; margin: 0; padding: 0; }
+.thread-map li { position: relative; padding: 0 0 26px 44px; }
+.thread-map li:last-child { padding-bottom: 0; }
+.thread-map li::before { content: ""; position: absolute; left: 5px; top: 7px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--gold); background: var(--clay-dark); z-index: 1; }
+.thread-map li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 14px; bottom: -14px; border-left: 2px dashed var(--gold); }
+.thread-map strong { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; line-height: 1.2; }
+.thread-map li span { opacity: .88; }
+@media (max-width: 720px) { .archetypes { grid-template-columns: repeat(2, 1fr); gap: 14px; } .thread-map { grid-template-columns: 1fr; } .wide-photo { border-radius: 12px; } }
