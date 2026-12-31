@@ -1,0 +1,386 @@
+/* ŪSET — shared site script: configuration, layout, forms, storage, data. */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     SITE CONFIGURATION — edit these values before launch.
+     ------------------------------------------------------------------ */
+  var CONFIG = {
+    // International format, digits only, e.g. "201001234567". Leave "" to hide WhatsApp links.
+    whatsapp: "",
+    // Optional: a form endpoint (e.g. Formspree, Basin, Getform) that accepts JSON POSTs.
+    // When set, every form, booking, receipt and order is sent here as well as saved in the browser.
+    formEndpoint: "",
+    email: "", // public contact email, shown in the footer when set
+    instagram: "",
+    currency: "EGP"
+  };
+
+  /* ------------------------------------------------------------------
+     DATA — offerings, events, products, articles.
+     Fees and details marked null are shown as "to be confirmed" placeholders.
+     ------------------------------------------------------------------ */
+  var OFFERINGS = [
+    { id: "somaset", cat: "private", name: "SomaSet™ Session", desc: "A guided exploration of a personal question, recurring tension or response", duration: "60 minutes", format: "In person or online", fee: null, mode: "request", page: "sessions.html#somaset" },
+    { id: "reset", cat: "private", name: "RESET Session", desc: "A quiet, hands-on session with gentle support at the head", duration: "45 minutes", format: "In person", fee: null, mode: "request", page: "sessions.html#reset" },
+    { id: "private-flow", cat: "private", name: "Go With the Flow — One-to-One", desc: "A private movement class shaped around your interests and pace", duration: null, format: null, fee: null, mode: "request", page: "sessions.html#private-flow" },
+    { id: "sculpt-core", cat: "class", name: "Sunday · Sculpt & Core", desc: "Feet, breath and core support as you balance, shift weight and build strength.", weekday: 0, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
+    { id: "flow", cat: "class", name: "Monday · Flow", desc: "Connect one movement to the next at a pace where you can stay present.", weekday: 1, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
+    { id: "strength-expand", cat: "class", name: "Wednesday · Strength & Expand", desc: "Effort, reach and stability — where you feel supported and where you brace.", weekday: 3, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
+    { id: "fascia", cat: "class", name: "Thursday · Deep Fascia Release", desc: "Slow movement, gentle engagement and gradually easing off.", weekday: 4, time: "9:00–10:00 am", duration: "60 minutes", format: null, fee: null, mode: "weekly", page: "programs.html#flow" },
+    { id: "womans-quest", cat: "women", name: "The Woman’s Quest · Body & Womb Quest", desc: "Weekly women’s circle — conversation, reflection and guided somatic practice.", weekday: 3, time: "6:00–9:00 pm", duration: "3 hours", format: null, fee: null, mode: "weekly", until: "2026-12-31", page: "programs.html#womans-quest" },
+    { id: "sacred-lounge", cat: "women", name: "Sacred Lounge", desc: "A free community circle for women. Each gathering has its own invitation.", fee: 0, mode: "interest", page: "programs.html#sacred-lounge" },
+    { id: "mirror-mirror", cat: "women", name: "Mirror Mirror Journey", desc: "A guided exploration of feminine archetypes. Dates to be announced.", fee: null, mode: "interest", page: "programs.html#mirror-mirror" },
+    { id: "nubia", cat: "retreat", name: "Nubia Retreat — بيت جدتي", desc: "Five days at Ayu Jidda Nubian House, Aswan.", dates: ["2027-01-09"], dateLabel: "9–13 January 2027", duration: "5 days · 4 nights", format: "Ayu Jidda Nubian House · Aswan, Egypt", fee: null, mode: "fixed", page: "retreats.html#nubia" },
+    { id: "sahel", cat: "retreat", name: "Sahel Annual Retreat 2027", desc: "Our fifth edition on Egypt’s North Coast. Dates and venue to be confirmed.", fee: null, mode: "interest", page: "retreats.html#sahel" }
+  ];
+  // Mark an offering as full (shows the waitlist) by adding its id here.
+  var FULL = [];
+
+  var CATEGORIES = [
+    { id: "private", name: "Private session", desc: "SomaSet™, RESET or one-to-one FLOW" },
+    { id: "class", name: "Group class", desc: "Go With the Flow — weekly movement" },
+    { id: "women", name: "Women’s gathering", desc: "The Woman’s Quest, Sacred Lounge, Mirror Mirror" },
+    { id: "retreat", name: "Retreat", desc: "Nubia and Sahel" }
+  ];
+
+  var PRODUCTS = [
+    // Replace with the real blends. price: number in CONFIG.currency, or null while unconfirmed.
+    { id: "blend-1", name: null, notes: null, size: null, price: null }
+  ];
+
+  var ARTICLES = [
+    { id: "shoulders", title: "The Meeting Is Over. Why Are My Shoulders Still Up?", tag: "Body awareness", summary: "You’ve closed the laptop and started making dinner, but your jaw is still set. An everyday starting point for noticing effort and experimenting with a pause between work and home." },
+    { id: "same-calendar", title: "Same Calendar, Different Body: What Do You Notice Across Your Cycle?", tag: "Womb wisdom", summary: "An invitation to observe your own experience of sleep, movement and energy across the menstrual cycle, including the days that surprise you." }
+  ];
+
+  /* ------------------------------------------------------------------ helpers */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tbc(label) { return '<span class="tbc">[' + esc(label) + "]</span>"; }
+  function val(v, label) { return v == null || v === "" ? tbc(label) : esc(v); }
+  function money(n) { return n == null ? null : (n === 0 ? "Free" : CONFIG.currency + " " + Number(n).toLocaleString("en-US")); }
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("uset_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("uset_" + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  };
+
+  function send(type, data) {
+    var record = { type: type, data: data, at: new Date().toISOString() };
+    var log = store.get("submissions", []);
+    log.push(record);
+    store.set("submissions", log);
+    if (!CONFIG.formEndpoint) return Promise.resolve(record);
+    return fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.assign({ _type: type }, data))
+    }).then(function () { return record; }, function () { return record; });
+  }
+
+  function ref(prefix) {
+    var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+    for (var i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)];
+    return (prefix || "USET") + "-" + s;
+  }
+
+  function toast(msg) {
+    var t = $(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+
+  function waLink(text) {
+    if (!CONFIG.whatsapp) return null;
+    return "https://wa.me/" + CONFIG.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+
+  var fmtDate = function (d, opts) { return d.toLocaleDateString("en-GB", opts || { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function parseISO(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+  /* ------------------------------------------------------------------ layout */
+  var ICONS = {
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
+  };
+
+  var NAV = [
+    { label: "Home", href: "index.html" },
+    { label: "About", children: [
+      { label: "Meet Hoda El Araby", href: "about.html" },
+      { label: "The Story of ŪSET", href: "story.html" },
+      { label: "The SomaSet™ Method", href: "method.html" }
+    ] },
+    { label: "Private Sessions", href: "sessions.html" },
+    { label: "Programs", href: "programs.html" },
+    { label: "Retreats", href: "retreats.html" },
+    { label: "Academy", href: "academy.html" },
+    { label: "Essence", href: "essence.html" },
+    { label: "Journal", href: "journal.html" },
+    { label: "Contact", href: "contact.html" }
+  ];
+
+  function currentPage() {
+    var p = location.pathname.split("/").pop() || "index.html";
+    return p.indexOf(".") === -1 ? p + ".html" : p;
+  }
+
+  function buildHeader() {
+    var el = $("#site-header");
+    if (!el) return;
+    var page = currentPage();
+    var items = NAV.map(function (n) {
+      if (n.children) {
+        var active = n.children.some(function (c) { return c.href === page; });
+        return '<li class="has-sub' + (active ? " active" : "") + '"><button class="nav-link" type="button" aria-expanded="false">' + n.label + '</button><ul class="sub-menu">' +
+          n.children.map(function (c) { return '<li><a href="' + c.href + '">' + c.label + "</a></li>"; }).join("") + "</ul></li>";
+      }
+      return '<li class="' + (n.href === page ? "active" : "") + '"><a class="nav-link" href="' + n.href + '"' + (n.href === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
+    }).join("");
+    el.className = "site-header";
+    el.innerHTML =
+      '<div class="wrap header-inner">' +
+        '<a class="logo" href="index.html" aria-label="ŪSET by Hoda El Araby — home"><img class="logo-img" src="assets/img/logo-horizontal.png" alt="ŪSET — Hoda Elaraby" width="135" height="54"></a>' +
+        '<nav class="main-nav" id="main-nav" aria-label="Main"><ul>' + items + '</ul><a class="btn btn-primary mobile-book" href="book.html">Book Now</a></nav>' +
+        '<div class="header-actions">' +
+          '<a class="icon-btn" href="bag.html" aria-label="Your bag">' + ICONS.bag + '<span class="bag-count" data-count="0">0</span></a>' +
+          '<a class="icon-btn account-link" href="account.html" aria-label="My account">' + ICONS.user + "</a>" +
+          '<a class="btn btn-primary btn-book" href="book.html">Book Now</a>' +
+          '<button class="icon-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">' + ICONS.menu + "</button>" +
+        "</div>" +
+      "</div>";
+
+    var toggle = $(".menu-toggle", el);
+    toggle.addEventListener("click", function () {
+      var open = document.body.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.innerHTML = open ? ICONS.close : ICONS.menu;
+    });
+    $$(".has-sub > button", el).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var li = b.parentNode, open = li.classList.toggle("open");
+        b.setAttribute("aria-expanded", open);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      $$(".has-sub.open", el).forEach(function (li) { if (!li.contains(e.target)) { li.classList.remove("open"); $("button", li).setAttribute("aria-expanded", "false"); } });
+    });
+    var onScroll = function () { el.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  function buildFooter() {
+    var el = $("#site-footer");
+    if (!el) return;
+    var year = new Date().getFullYear();
+    var contactBits = [];
+    if (CONFIG.email) contactBits.push('<li><a href="mailto:' + esc(CONFIG.email) + '">' + esc(CONFIG.email) + "</a></li>");
+    if (CONFIG.whatsapp) contactBits.push('<li><a href="' + waLink() + '" target="_blank" rel="noopener">WhatsApp</a></li>');
+    if (CONFIG.instagram) contactBits.push('<li><a href="' + esc(CONFIG.instagram) + '" target="_blank" rel="noopener">Instagram</a></li>');
+    el.className = "site-footer";
+    el.innerHTML =
+      '<div class="wrap"><div class="footer-grid">' +
+        '<div class="footer-brand"><img class="footer-logo" src="assets/img/logo-horizontal-light.png" alt="ŪSET — Hoda Elaraby" width="180" height="72" loading="lazy">' +
+          "<p>ŪSET by Hoda El Araby · Somatic Integration &amp; Womb Healing Specialist · Creator of the SomaSet™ Method</p>" +
+          '<form class="inline-form footer-news" data-form="newsletter" data-success-title="You’re on the list." data-success="We’ll send the next class schedule, circle invitations and retreat announcements." novalidate>' +
+            '<div class="field"><label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label><input type="email" name="email" placeholder="Email address" aria-label="Email address" required><span class="error">Please enter a valid email.</span></div>' +
+            '<button class="btn btn-primary" type="submit">Sign Me Up</button></form>' +
+        "</div>" +
+        '<div><h4>Work with Hoda</h4><ul><li><a href="sessions.html">Private Sessions</a></li><li><a href="programs.html">Programs</a></li><li><a href="programs.html#flow">Class Schedule</a></li><li><a href="retreats.html">Retreats</a></li><li><a href="academy.html">ŪSET Academy</a></li><li><a href="book.html">Book Now</a></li></ul></div>' +
+        '<div><h4>Explore</h4><ul><li><a href="about.html">Meet Hoda</a></li><li><a href="story.html">The Story of ŪSET</a></li><li><a href="method.html">The SomaSet™ Method</a></li><li><a href="essence.html">ŪSET Essence</a></li><li><a href="journal.html">Journal</a></li><li><a href="contact.html">Contact</a></li>' + contactBits.join("") + "</ul></div>" +
+        '<div><h4>Policies</h4><ul><li><a href="policies.html#booking">Booking &amp; Cancellation</a></li><li><a href="policies.html#payments">Payments &amp; Refunds</a></li><li><a href="policies.html#shipping">Shipping &amp; Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#terms">Terms of Use</a></li><li><a href="policies.html#scope">About the scope of the work</a></li></ul></div>' +
+      "</div>" +
+      '<div class="footer-bottom"><span>© ' + year + " ŪSET by Hoda El Araby. All rights reserved.</span><span>SomaSet™ is a trademark of ŪSET.</span></div></div>";
+
+    if (CONFIG.whatsapp && !$(".wa-float")) {
+      var a = document.createElement("a");
+      a.className = "wa-float"; a.href = waLink("Hello ŪSET,"); a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", "Message ŪSET on WhatsApp"); a.innerHTML = ICONS.wa;
+      document.body.appendChild(a);
+    }
+  }
+
+  /* ------------------------------------------------------------------ bag */
+  var bag = {
+    items: function () { return store.get("bag", []); },
+    save: function (items) { store.set("bag", items); bag.badge(); },
+    count: function () { return bag.items().reduce(function (s, i) { return s + i.qty; }, 0); },
+    add: function (id, qty) {
+      var items = bag.items(), f = items.filter(function (i) { return i.id === id; })[0];
+      if (f) f.qty += qty || 1; else items.push({ id: id, qty: qty || 1 });
+      bag.save(items);
+    },
+    setQty: function (id, qty) {
+      var items = bag.items().map(function (i) { if (i.id === id) i.qty = qty; return i; }).filter(function (i) { return i.qty > 0; });
+      bag.save(items);
+    },
+    clear: function () { bag.save([]); },
+    badge: function () { $$(".bag-count").forEach(function (b) { var c = bag.count(); b.textContent = c; b.setAttribute("data-count", c); }); }
+  };
+
+  /* ------------------------------------------------------------------ forms */
+  function validateField(f) {
+    var input = $("input:not([name=_gotcha]):not([type=hidden]), select, textarea", f);
+    if (!input) return true;
+    var ok = input.checkValidity();
+    if (ok && input.dataset.match) ok = input.value === ($('[name="' + input.dataset.match + '"]', f.form) || {}).value;
+    f.classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  function validate(form) {
+    var ok = true, first = null;
+    $$(".field", form).forEach(function (f) {
+      if (f.closest(".hidden")) return;
+      if (!validateField(f)) { ok = false; first = first || f; }
+    });
+    if (first) { var i = $("input:not([name=_gotcha]):not([type=hidden]), select, textarea", first); i && i.focus(); }
+    return ok;
+  }
+
+  function formData(form) {
+    var data = {};
+    $$("input, select, textarea", form).forEach(function (i) {
+      if (!i.name || i.name === "_gotcha") return;
+      if ((i.type === "checkbox" || i.type === "radio") && !i.checked) return;
+      if (i.type === "file") { data[i.name] = i.files[0] ? i.files[0].name : ""; return; }
+      data[i.name] = i.value.trim();
+    });
+    return data;
+  }
+
+  function successBox(title, msg) {
+    var d = document.createElement("div");
+    d.className = "form-success"; d.setAttribute("role", "status"); d.tabIndex = -1;
+    d.innerHTML = "<h4>" + esc(title) + "</h4><p>" + esc(msg) + "</p>";
+    return d;
+  }
+
+  function initForms() {
+    $$("form[data-form]").forEach(function (form) {
+      if (form.dataset.bound) return;
+      form.dataset.bound = "1";
+      form.setAttribute("novalidate", "");
+      $$(".field input, .field select, .field textarea", form).forEach(function (i) {
+        i.addEventListener("blur", function () { if (i.value) validateField(i.closest(".field")); });
+        i.addEventListener("input", function () { var f = i.closest(".field"); if (f.classList.contains("invalid")) validateField(f); });
+      });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var gotcha = $('[name="_gotcha"]', form);
+        if (gotcha && gotcha.value) return;
+        if (!validate(form)) return;
+        var btn = $('[type="submit"]', form), data = formData(form);
+        data.page = document.title;
+        if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Sending…"; }
+        send(form.dataset.form, data).then(function () {
+          var box = successBox(form.dataset.successTitle || "Thank you.", form.dataset.success || "We’ve received your message and will be in touch soon.");
+          form.parentNode.replaceChild(box, form);
+          box.focus({ preventScroll: true });
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ dynamic bits */
+  function upcoming(offering, n) {
+    var out = [], today = new Date(); today.setHours(0, 0, 0, 0);
+    if (offering.mode === "fixed") return offering.dates.map(parseISO).filter(function (d) { return d >= today; });
+    if (offering.mode !== "weekly") return out;
+    var limit = offering.until ? parseISO(offering.until) : null;
+    var d = new Date(today); d.setDate(d.getDate() + 1);
+    while (out.length < (n || 6)) {
+      if (limit && d > limit) break;
+      if (d.getDay() === offering.weekday) out.push(new Date(d));
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  }
+
+  function renderUpcoming() {
+    var el = $("[data-upcoming]");
+    if (!el) return;
+    var picks = ["nubia", "womans-quest", "sculpt-core", "strength-expand"];
+    var list = [];
+    picks.forEach(function (id) {
+      var o = OFFERINGS.filter(function (x) { return x.id === id; })[0];
+      var d = upcoming(o, 1)[0];
+      if (d) list.push({ o: o, d: d });
+    });
+    list.sort(function (a, b) { return a.d - b.d; });
+    var blurbs = {
+      "nubia": "Four nights in Nubia with somatic practice, shared meals, time on the Nile, an island visit and a temple excursion.",
+      "womans-quest": "This month we notice the body’s signals — the moment it says “enough” — and practise choosing how to respond.",
+      "sculpt-core": "Explore how your feet, breath and core support you as you balance, shift weight and build strength.",
+      "strength-expand": "Work with effort, reach and stability, noticing where you feel supported and where you begin to brace."
+    };
+    el.innerHTML = list.slice(0, 3).map(function (x) {
+      var o = x.o, d = x.d;
+      var when = o.mode === "fixed" ? o.dateLabel : fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time";
+      var where = o.format ? esc(o.format) : tbc(o.cat === "class" ? "Current venue or online access" : "Venue");
+      return '<article class="card event-card reveal"><div class="event-date"><div class="m">' + d.toLocaleDateString("en-GB", { month: "short" }) + '</div><div class="d">' + d.getDate() + '</div><div class="y">' + d.getFullYear() + "</div></div>" +
+        '<div><h3>' + esc(o.name) + '</h3><div class="event-meta">' + esc(when) + " · " + where + "</div><p>" + esc(blurbs[o.id]) + '</p><a class="btn-link arrow" href="' + o.page + '">View Details </a></div></article>';
+    }).join("");
+  }
+
+  function initReveal() {
+    var els = $$(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function initSubnav() {
+    var nav = $(".subnav");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var links = $$("a", nav);
+    var map = {};
+    links.forEach(function (a) { var id = a.getAttribute("href").split("#")[1]; var s = document.getElementById(id); if (s) map[id] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove("current"); });
+          var a = map[en.target.id]; if (a) { a.classList.add("current"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+
+  function initWhatsAppLinks() {
+    $$("[data-wa]").forEach(function (a) {
+      var link = waLink(a.dataset.wa);
+      if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+      else { a.href = "contact.html"; }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    buildHeader();
+    buildFooter();
+    bag.badge();
+    renderUpcoming();
+    initForms();
+    initWhatsAppLinks();
+    initSubnav();
+    initReveal();
+    if (document.body.dataset.page && window.USET_PAGE) window.USET_PAGE();
+  });
+
+  window.USET = {
+    CONFIG: CONFIG, OFFERINGS: OFFERINGS, FULL: FULL, CATEGORIES: CATEGORIES, PRODUCTS: PRODUCTS, ARTICLES: ARTICLES,
+    $: $, $$: $$, esc: esc, tbc: tbc, val: val, money: money, store: store, send: send, ref: ref, toast: toast,
+    waLink: waLink, fmtDate: fmtDate, iso: iso, parseISO: parseISO, upcoming: upcoming, bag: bag,
+    validate: validate, formData: formData, initForms: initForms, successBox: successBox
+  };
+})();

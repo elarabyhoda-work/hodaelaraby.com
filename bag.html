@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bag — ŪSET Essence</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#721927">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="bag">
+<header id="site-header"></header>
+<main>
+  <section class="tight">
+    <div class="wrap narrow">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="essence.html">ŪSET Essence</a> / Bag</div>
+
+      <div id="order-confirmation" class="hidden" aria-live="polite"></div>
+      <div id="bag-view"></div>
+
+      <div id="checkout-view" class="panel hidden anchor" style="margin-top:24px">
+        <h2 style="font-size:2rem">Checkout</h2>
+        <p class="muted">Enter your delivery address to see available shipping options and your full order total.</p>
+        <form id="checkout-form" class="form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="co-name">Full name</label><input id="co-name" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+            <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
+          </div>
+          <div class="field"><label for="co-phone">Phone or WhatsApp</label><input id="co-phone" name="phone" type="tel" required autocomplete="tel"><span class="error">Please enter a phone number.</span></div>
+          <div class="field"><label for="co-address">Address</label><input id="co-address" name="address" type="text" required autocomplete="street-address"><span class="error">Please enter your address.</span></div>
+          <div class="form-row">
+            <div class="field"><label for="co-city">City</label><input id="co-city" name="city" type="text" required autocomplete="address-level2"><span class="error">Please enter your city.</span></div>
+            <div class="field"><label for="co-country">Country</label>
+              <select id="co-country" name="country" required autocomplete="country-name">
+                <option value="">Choose…</option><option>Egypt</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option>
+              </select><span class="error">Please choose a country.</span></div>
+          </div>
+          <div class="notice" id="shipping-options"></div>
+          <div class="field"><label for="co-notes">Order notes (optional)</label><textarea id="co-notes" name="notes" rows="3"></textarea></div>
+          <button class="btn btn-primary" type="submit">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

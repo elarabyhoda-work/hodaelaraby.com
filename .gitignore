@@ -1,0 +1,13 @@
+# Source copy document: contains internal notes, keep it off the public site/repo
+*.docx
+~$*
+
+# Secrets and personal settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

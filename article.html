@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal — ŪSET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#721927">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="article">
+<header id="site-header"></header>
+<main>
+  <article>
+    <section class="page-head">
+      <div class="wrap narrow">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="journal.html">Journal</a></div>
+        <span class="eyebrow" id="a-tag">Journal</span>
+        <h1 id="a-title" style="max-width:none;font-size:clamp(2.2rem,5vw,3.6rem)"><span class="tbc">[Title]</span></h1>
+        <p class="muted">By Hoda El Araby · <span id="a-date"><span class="tbc">[Publication date]</span></span></p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap narrow prose">
+        <p class="lead" id="a-summary"><span class="tbc">[Open with the real-life question.]</span></p>
+        <p><span class="tbc">[Explain the idea and identify sources where factual claims are made.]</span></p>
+        <h2>Try this</h2>
+        <p><span class="tbc">[Offer one observation or optional practice the reader can try.]</span></p>
+        <hr class="divider">
+        <p class="prompt">What did you notice in your own experience?</p>
+        <div class="card nile" style="margin-top:2rem">
+          <span class="eyebrow">Related</span>
+          <div id="a-related"><span class="tbc">[One relevant article, practice or session]</span></div>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+  window.USET_PAGE = function () {
+    var U = window.USET, id = new URLSearchParams(location.search).get("id");
+    var a = U.ARTICLES.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    document.title = a.title + " — ŪSET";
+    U.$("#a-title").textContent = a.title;
+    U.$("#a-tag").textContent = a.tag;
+    U.$("#a-summary").textContent = a.summary;
+    var other = U.ARTICLES.filter(function (x) { return x.id !== id; })[0];
+    if (other) U.$("#a-related").innerHTML = '<h3 style="margin:0 0 .4em"><a href="article.html?id=' + other.id + '" style="color:inherit;text-decoration:none">' + U.esc(other.title) + '</a></h3><a class="btn-link arrow" href="article.html?id=' + other.id + '">Read the Article </a>';
+  };
+</script>
+</body>
+</html>

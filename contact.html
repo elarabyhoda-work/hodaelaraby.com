@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — ŪSET</title>
+  <meta name="description" content="Get in touch with ŪSET about sessions, classes, retreats, the Academy, ŪSET Essence or professional collaborations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#721927">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<header id="site-header"></header>
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+      <span class="eyebrow">Contact</span>
+      <h1>Get in touch</h1>
+      <p class="lead">If you have a question about a session, class, retreat or order, choose a topic below so your message reaches the right place. If you’re enquiring about an existing booking, include the booking reference if you have it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split top">
+      <div class="panel">
+        <form class="form" data-form="enquiry" data-success-title="Thank you — your enquiry is on its way." data-success="We’ll reply by email or WhatsApp as soon as we can.">
+          <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+          <div class="field"><label for="ct-contact">Email or WhatsApp number</label><input id="ct-contact" name="contact" type="text" required autocomplete="email"><span class="error">Please tell us how to reach you.</span></div>
+          <div class="field"><label for="ct-topic">Enquiry topic</label>
+            <select id="ct-topic" name="topic" required>
+              <option value="">Choose a topic…</option>
+              <option>Private sessions</option><option>Programs &amp; classes</option><option>Retreats</option><option>Academy</option><option>ŪSET Essence</option><option>Existing booking</option><option>Professional collaboration</option>
+            </select><span class="error">Please choose a topic.</span></div>
+          <div class="field hidden" id="ref-field"><label for="ct-ref">Booking reference (if you have it)</label><input id="ct-ref" name="reference" type="text" placeholder="USET-XXXXX"></div>
+          <div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" required></textarea><span class="error">Please write a message.</span></div>
+          <div class="btn-row" style="margin-top:4px">
+            <button class="btn btn-primary" type="submit">Send My Enquiry</button>
+            <a class="btn btn-secondary" data-wa="Hello ŪSET," href="contact.html">Message ŪSET on WhatsApp</a>
+          </div>
+        </form>
+      </div>
+
+      <div id="collaborations" class="anchor">
+        <span class="eyebrow">Professional collaborations</span>
+        <h2>Invite Hoda to facilitate</h2>
+        <p>If you’d like me to facilitate for your team, community or event, tell me a little about the people you have in mind. What has prompted the invitation? What would you like participants to take away? Please include the proposed date, location, language and group size if you know them.</p>
+        <details class="acc" style="border-top:1px solid var(--line)">
+          <summary>Send a Collaboration Enquiry</summary>
+          <div class="acc-body">
+            <form class="form" data-form="collaboration" data-success-title="Thank you for the invitation." data-success="I’ll read your enquiry and reply personally.">
+              <label class="hp">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+              <div class="form-row">
+                <div class="field"><label for="co-n">Name</label><input id="co-n" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+                <div class="field"><label for="co-org">Organisation or community</label><input id="co-org" name="organisation" type="text" autocomplete="organization"></div>
+              </div>
+              <div class="field"><label for="co-e">Email</label><input id="co-e" name="email" type="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
+              <div class="field"><label for="co-why">Who are the participants, and what has prompted the invitation?</label><textarea id="co-why" name="context" rows="4" required></textarea><span class="error">Please tell us a little about the group.</span></div>
+              <div class="field"><label for="co-take">What would you like participants to take away?</label><textarea id="co-take" name="outcomes" rows="3"></textarea></div>
+              <div class="form-row">
+                <div class="field"><label for="co-date">Proposed date</label><input id="co-date" name="date" type="date"></div>
+                <div class="field"><label for="co-loc">Location</label><input id="co-loc" name="location" type="text"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="co-lang">Language</label><select id="co-lang" name="language"><option value="">Choose…</option><option>Arabic</option><option>English</option><option>Arabic &amp; English</option></select></div>
+                <div class="field"><label for="co-size">Group size</label><input id="co-size" name="groupSize" type="number" min="1"></div>
+              </div>
+              <button class="btn btn-primary" type="submit">Send a Collaboration Enquiry</button>
+            </form>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script>
+  window.USET_PAGE = function () {
+    var U = window.USET, sel = U.$("#ct-topic"), ref = U.$("#ref-field");
+    var t = new URLSearchParams(location.search).get("topic");
+    if (t) Array.prototype.forEach.call(sel.options, function (o) { if (o.text === t) sel.value = o.value || o.text; });
+    function sync() { ref.classList.toggle("hidden", sel.value !== "Existing booking"); }
+    sel.addEventListener("change", sync); sync();
+    if (location.hash === "#collaborations") U.$("#collaborations details").open = true;
+  };
+</script>
+</body>
+</html>

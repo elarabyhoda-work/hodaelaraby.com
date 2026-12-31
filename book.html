@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Now — ŪSET</title>
+  <meta name="description" content="Book a private session, group class, women’s gathering or retreat with ŪSET.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#721927">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="book">
+<header id="site-header"></header>
+<main>
+  <section class="tight">
+    <div class="wrap" style="max-width:900px">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Book Now</div>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.6rem)">Book Now</h1>
+
+      <ol class="steps" aria-label="Booking progress">
+        <li>Choose</li><li>Time</li><li>Review</li><li>Request sent</li>
+      </ol>
+
+      <!-- Step 1 -->
+      <div class="panel" data-step="1">
+        <h2 style="font-size:2rem">What would you like to book?</h2>
+        <p class="muted">Choose a private session, group class, women’s gathering or retreat to see available options.</p>
+        <fieldset style="border:0;padding:0;margin:0 0 28px"><legend class="hp">Category</legend><div class="options" id="cats"></div></fieldset>
+        <fieldset id="offerings-wrap" class="hidden" style="border:0;padding:0;margin:0"><legend style="font-family:var(--serif);font-size:1.4rem;margin-bottom:14px">Available options</legend><div class="options" id="offerings"></div></fieldset>
+        <p id="step1-error" class="hidden" style="color:#b8432f;margin-top:16px">Please choose what you’d like to book.</p>
+        <div class="btn-row"><button class="btn btn-primary" id="to-time" type="button">View Availability</button></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="panel hidden" data-step="2">
+        <span class="eyebrow">Choose a time</span>
+        <h2 style="font-size:2rem" id="time-title"></h2>
+        <p class="muted">Select a date and time. In-person appointments show the venue, and online appointments show the time zone.</p>
+        <div id="time-body"></div>
+        <p id="step2-error" class="hidden" style="color:#b8432f;margin-top:16px">Please choose a date and time.</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" type="button" data-back="1">Back</button>
+          <button class="btn btn-primary" id="to-review" type="button">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="panel hidden" data-step="3">
+        <span class="eyebrow">Review your booking</span>
+        <p class="lead" id="review-intro"></p>
+        <dl class="summary" id="review-summary"></dl>
+        <form id="review-form" class="form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" type="text" required autocomplete="name"><span class="error">Please enter your name.</span></div>
+            <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email"><span class="error">Please enter a valid email.</span></div>
+          </div>
+          <div class="field"><label for="b-wa">WhatsApp number</label><input id="b-wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+20 …"><span class="error">Please enter a WhatsApp number so we can confirm your booking.</span></div>
+          <div class="field"><label for="b-notes">Anything you’d like me to know? (optional)</label><textarea id="b-notes" name="notes" rows="3"></textarea><span class="hint">For private FLOW, tell me what you’d like to explore and whether you already have a movement practice.</span></div>
+          <div class="field"><label class="check"><input type="checkbox" name="terms" value="accepted" required> I’ve read the <a href="policies.html#booking" target="_blank">Booking &amp; Cancellation</a> and <a href="policies.html#payments" target="_blank">Payments &amp; Refunds</a> terms.</label><span class="error">Please confirm you’ve read the terms.</span></div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" type="button" data-back="2">Back</button>
+            <button class="btn btn-primary" type="submit">Submit Booking Request</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="panel hidden" data-step="4" aria-live="polite">
+        <span class="status requested">Request received</span>
+        <h2 style="font-size:2.2rem;margin-top:1rem">Booking request received</h2>
+        <p class="lead" id="received-text"></p>
+        <div class="summary"><div><span class="k">Your reference</span><span class="v" id="received-ref"></span></div></div>
+        <p class="muted">Keep this reference — you’ll include it with your payment so we can match it to your booking.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" id="view-request" href="account.html">View Request</a>
+          <a class="btn btn-secondary" href="book.html">Book something else</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/book.js"></script>
+</body>
+</html>
