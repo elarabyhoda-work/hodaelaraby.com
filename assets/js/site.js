@@ -40,6 +40,14 @@
     { id: "nubia", cat: "retreat", name: "Nubia Retreat — بيت جدتي", desc: "Five days at Ayu Jidda Nubian House, Aswan.", dates: ["2027-01-09"], dateLabel: "9–13 January 2027", duration: "5 days · 4 nights", format: "Ayu Jidda Nubian House · Aswan, Egypt", fee: null, mode: "fixed", wa: "BET GEDDETI. Hello ŪSET, I’d like to request a place on the Nubia Retreat, 9–13 January 2027.", page: "retreats.html#nubia" },
     { id: "sahel", cat: "retreat", name: "Sahel Annual Retreat 2027", desc: "Our fifth edition on Egypt’s North Coast. Dates and venue to be confirmed.", fee: null, mode: "interest", page: "retreats.html#sahel" }
   ];
+  // Dated events for the homepage. The next one is featured under the opening and the following three
+  // appear in "Coming up". Each event leaves the page by itself the day after its date.
+  var EVENTS = [
+    { date: "2027-01-03", name: "Go With the Flow begins", when: "Sunday 3 January 2027 · 9:00–9:45 am Cairo time", where: "Live online on Zoom", text: "Movement classes every Sunday, Monday, Wednesday and Thursday morning. Join for one class or take a class pass.", img: "session-flow-breath.jpg", page: "programs.html#flow", cta: "See the Classes", wa: "Hello ŪSET, I’d like to join Go With the Flow." },
+    { date: "2027-01-09", name: "Nubia Retreat · Bet Geddeti", when: "9–13 January 2027", where: "Ayu Jidda Nubian House, Aswan", text: "Four nights in Nubia with somatic practice, shared meals and time on the Nile.", img: "nubia-palms.jpg", page: "retreats.html#nubia", cta: "See the Retreat", wa: "BET GEDDETI. Hello ŪSET, I’d like to request a place on the Nubia Retreat, 9–13 January 2027." },
+    { date: "2027-01-17", name: "The Thread · Unclenched from Jaw to Pelvis", when: "17 January – 7 February 2027 · Sundays, 6–9 pm Cairo time", where: "Hudour, New Cairo", text: "A four-week somatic journey for twelve women, to feel more at ease in your body and understand your tension.", img: "hoda-talking.jpg", page: "programs.html#thread", cta: "See The Thread", wa: "Hello ŪSET, I’d like to reserve a place in The Thread, 17 January – 7 February 2027." },
+    { date: "2027-03-18", name: "The Embodied Human · Foundation", when: "March to July 2027 · Three days a month", where: "In person, New Cairo", text: "Foundational training in somatics, with 12 places in the Founding Cohort.", img: "session-somaset-hands.jpg", page: "embodied-human.html", cta: "See the Training", wa: "Hello ŪSET, I’d like to ask about The Embodied Human Foundation." }
+  ];
   // Mark an offering as full (shows the waitlist) by adding its id here.
   var FULL = [];
 
@@ -342,29 +350,35 @@
     return out;
   }
 
-  function renderUpcoming() {
-    var el = $("[data-upcoming]");
-    if (!el) return;
-    var picks = ["nubia", "womans-quest", "sculpt-core", "strength-expand"];
-    var list = [];
-    picks.forEach(function (id) {
-      var o = OFFERINGS.filter(function (x) { return x.id === id; })[0];
+  // Events still ahead (Cairo dates), then the next weekly classes once every dated event has passed.
+  function nextEvents() {
+    var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    var list = EVENTS.filter(function (e) { return e.date >= today; }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    var classes = OFFERINGS.filter(function (o) { return o.cat === "class"; }).map(function (o) {
       var d = upcoming(o, 1)[0];
-      if (d) list.push({ o: o, d: d });
-    });
-    list.sort(function (a, b) { return a.d - b.d; });
-    var blurbs = {
-      "nubia": "Four nights in Nubia with somatic practice, shared meals, time on the Nile, an island visit and a temple excursion.",
-      "womans-quest": "This month we notice the body’s signals — the moment it says “enough” — and practise choosing how to respond.",
-      "sculpt-core": "Explore how your feet, breath and core support you as you balance, shift weight and build strength.",
-      "strength-expand": "Work with effort, reach and stability, noticing where you feel supported and where you begin to brace."
-    };
+      return { date: iso(d), name: o.name, when: fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time", where: o.format, text: o.desc, img: "session-flow-breath.jpg", page: o.page, cta: "See the Classes", wa: o.wa };
+    }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    return { today: today, list: list.concat(list.length < 4 ? classes : []) };
+  }
+
+  function renderUpcoming() {
+    var next = $("[data-next-event]"), el = $("[data-upcoming]");
+    if (!next && !el) return;
+    var n = nextEvents(), list = n.list;
+    if (next && list[0]) {
+      var e = list[0], days = Math.round((Date.parse(e.date) - Date.parse(n.today)) / 864e5);
+      var left = days === 0 ? "Today" : days === 1 ? "Tomorrow" : "In " + days + " days";
+      next.innerHTML = '<div class="wrap"><div class="next-event"><a class="next-event-photo" href="' + e.page + '" tabindex="-1" aria-hidden="true"><img src="assets/img/' + e.img + '" alt=""></a>' +
+        '<div class="next-event-body"><span class="eyebrow">Next at ŪSET · ' + left + "</span><h2>" + esc(e.name) + '</h2><p class="next-event-when"><strong>' + esc(e.when) + "</strong><br>" + esc(e.where) + "</p><p>" + esc(e.text) + "</p>" +
+        '<div class="btn-row"><a class="btn btn-primary" href="' + e.page + '">' + e.cta + '</a><a class="btn btn-secondary" href="' + waLink(e.wa) + '" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></div></div>';
+      next.hidden = false;
+      list = list.slice(1);
+    }
+    if (!el) return;
     el.innerHTML = list.slice(0, 3).map(function (x) {
-      var o = x.o, d = x.d;
-      var when = o.mode === "fixed" ? o.dateLabel : fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time";
-      var where = o.format ? " · " + esc(o.format) : "";
+      var d = parseISO(x.date);
       return '<article class="card event-card reveal"><div class="event-date"><div class="m">' + d.toLocaleDateString("en-GB", { month: "short" }) + '</div><div class="d">' + d.getDate() + '</div><div class="y">' + d.getFullYear() + "</div></div>" +
-        '<div><h3>' + esc(o.name) + '</h3><div class="event-meta">' + esc(when) + where + "</div><p>" + esc(blurbs[o.id]) + '</p><a class="btn-link arrow" href="' + o.page + '">View Details </a></div></article>';
+        '<div><h3>' + esc(x.name) + '</h3><div class="event-meta">' + esc(x.when) + " · " + esc(x.where) + "</div><p>" + esc(x.text) + '</p><a class="btn-link arrow" href="' + x.page + '">View Details </a></div></article>';
     }).join("");
   }
 
