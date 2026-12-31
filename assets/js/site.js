@@ -152,7 +152,12 @@
     { label: "Sessions", href: "sessions.html" },
     { label: "Programs", href: "programs.html" },
     { label: "Retreats", href: "retreats.html" },
-    { label: "Academy", href: "academy.html" },
+    { label: "Academy", children: [
+      { label: "ŪSET Academy", href: "academy.html" },
+      { label: "The Embodied Human", href: "embodied-human.html" },
+      { label: "Womb Wisdom", href: "womb-wisdom.html" },
+      { label: "Self-Paced Learning", href: "self-paced.html" }
+    ] },
     { label: "Essence", href: "essence.html" },
     { label: "Resources", href: "resources.html" },
     { label: "Contact", href: "contact.html" }
@@ -382,7 +387,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           links.forEach(function (l) { l.classList.remove("current"); });
-          var a = map[en.target.id]; if (a) { a.classList.add("current"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+          var a = map[en.target.id]; if (a) { a.classList.add("current"); var ul = a.closest("ul"), r = a.getBoundingClientRect(), u = ul.getBoundingClientRect(); if (r.left < u.left) ul.scrollLeft -= u.left - r.left; else if (r.right > u.right) ul.scrollLeft += r.right - u.right; }
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
