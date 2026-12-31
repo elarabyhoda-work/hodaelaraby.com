@@ -57,6 +57,9 @@ em.soft { font-family: var(--serif); font-style: italic; font-size: 1.15em; }
 [lang="ar"] { font-family: var(--arabic); direction: rtl; unicode-bidi: isolate; letter-spacing: 0; }
 h1 [lang="ar"], h2 [lang="ar"], h3 [lang="ar"] { font-size: .82em; font-weight: 500; }
 
+/* Unfinished content: hidden from visitors. Fill it in, then delete the data-todo attribute to show it. */
+[data-todo] { display: none !important; }
+
 /* Placeholder content awaiting approved details */
 .tbc {
   background: repeating-linear-gradient(-45deg, rgba(195, 154, 92, .14) 0 6px, rgba(195, 154, 92, .22) 6px 12px);

@@ -13,12 +13,14 @@
     formEndpoint: "",
     email: "", // public contact email, shown in the footer when set
     instagram: "",
+    // Bank transfer / InstaPay details. Payment instructions stay hidden until this is set and the offering has a fee.
+    paymentDetails: "",
     currency: "EGP"
   };
 
   /* ------------------------------------------------------------------
      DATA — offerings, events, products, articles.
-     Fees and details marked null are shown as "to be confirmed" placeholders.
+     Fees and details marked null are left off the page, or shown as "We’ll confirm this with you" in the booking flow.
      ------------------------------------------------------------------ */
   var OFFERINGS = [
     { id: "somaset", cat: "private", name: "SomaSet™ Session", desc: "A guided exploration of a personal question, recurring tension or response", duration: "60 minutes", format: "In person or online", fee: null, mode: "request", page: "sessions.html#somaset" },
@@ -46,6 +48,7 @@
 
   var PRODUCTS = [
     // Replace with the real blends. price: number in CONFIG.currency, or null while unconfirmed.
+    // A blend only appears in the shop once it has both a name and a price.
     { id: "blend-1", name: null, notes: null, size: null, price: null }
   ];
 
@@ -58,8 +61,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function tbc(label) { return '<span class="tbc">[' + esc(label) + "]</span>"; }
-  function val(v, label) { return v == null || v === "" ? tbc(label) : esc(v); }
   function money(n) { return n == null ? null : (n === 0 ? "Free" : CONFIG.currency + " " + Number(n).toLocaleString("en-US")); }
 
   var store = {
@@ -325,9 +326,9 @@
     el.innerHTML = list.slice(0, 3).map(function (x) {
       var o = x.o, d = x.d;
       var when = o.mode === "fixed" ? o.dateLabel : fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time";
-      var where = o.format ? esc(o.format) : tbc(o.cat === "class" ? "Current venue or online access" : "Venue");
+      var where = o.format ? " · " + esc(o.format) : "";
       return '<article class="card event-card reveal"><div class="event-date"><div class="m">' + d.toLocaleDateString("en-GB", { month: "short" }) + '</div><div class="d">' + d.getDate() + '</div><div class="y">' + d.getFullYear() + "</div></div>" +
-        '<div><h3>' + esc(o.name) + '</h3><div class="event-meta">' + esc(when) + " · " + where + "</div><p>" + esc(blurbs[o.id]) + '</p><a class="btn-link arrow" href="' + o.page + '">View Details </a></div></article>';
+        '<div><h3>' + esc(o.name) + '</h3><div class="event-meta">' + esc(when) + where + "</div><p>" + esc(blurbs[o.id]) + '</p><a class="btn-link arrow" href="' + o.page + '">View Details </a></div></article>';
     }).join("");
   }
 
@@ -379,7 +380,7 @@
 
   window.USET = {
     CONFIG: CONFIG, OFFERINGS: OFFERINGS, FULL: FULL, CATEGORIES: CATEGORIES, PRODUCTS: PRODUCTS, ARTICLES: ARTICLES,
-    $: $, $$: $$, esc: esc, tbc: tbc, val: val, money: money, store: store, send: send, ref: ref, toast: toast,
+    $: $, $$: $$, esc: esc, money: money, store: store, send: send, ref: ref, toast: toast,
     waLink: waLink, fmtDate: fmtDate, iso: iso, parseISO: parseISO, upcoming: upcoming, bag: bag,
     validate: validate, formData: formData, initForms: initForms, successBox: successBox
   };

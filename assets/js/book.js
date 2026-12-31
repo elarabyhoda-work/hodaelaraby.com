@@ -1,12 +1,12 @@
 /* ŪSET — Book Now flow: choose → time → review → request received (or waitlist / interest). */
 (function () {
   "use strict";
-  var U = window.USET, $ = U.$, $$ = U.$$, esc = U.esc, tbc = U.tbc;
+  var U = window.USET, $ = U.$, $$ = U.$$, esc = U.esc, LATER = "We’ll confirm this with you";
   var state = { cat: null, offering: null, date: null, time: null, format: null };
   var TIMES = ["10:00 am", "12:00 pm", "2:00 pm", "4:00 pm", "6:00 pm"];
 
   function off(id) { return U.OFFERINGS.filter(function (o) { return o.id === id; })[0]; }
-  function feeText(o) { return o.fee == null ? tbc("Confirmed fee") : esc(U.money(o.fee)); }
+  function feeText(o) { return o.fee == null ? LATER : esc(U.money(o.fee)); }
   function formats(o) {
     if (o.id === "somaset") return ["In person", "Online"];
     if (o.format) return [o.format];
@@ -50,7 +50,7 @@
     if (o.cat === "private") {
       if (!state.format) state.format = fmts[0];
       html += '<h3 style="font-size:1.3rem">Format</h3><div class="options" style="margin-bottom:28px">' + fmts.map(function (f, i) {
-        return '<div class="option"><input type="radio" name="format" id="fmt-' + i + '" value="' + esc(f) + '"' + (state.format === f ? " checked" : "") + '><label for="fmt-' + i + '"><strong>' + esc(f) + "</strong><span>" + (f === "Online" ? "Times shown in Cairo time (" + esc(Intl.DateTimeFormat().resolvedOptions().timeZone || "your time zone") + " is your local zone)" : (o.id === "private-flow" ? tbc("Location") : "Venue: " + tbc("Venue"))) + "</span></label></div>";
+        return '<div class="option"><input type="radio" name="format" id="fmt-' + i + '" value="' + esc(f) + '"' + (state.format === f ? " checked" : "") + '><label for="fmt-' + i + '"><strong>' + esc(f) + "</strong><span>" + (f === "Online" ? "Times shown in Cairo time (" + esc(Intl.DateTimeFormat().resolvedOptions().timeZone || "your time zone") + " is your local zone)" : "Venue confirmed with you") + "</span></label></div>";
       }).join("") + "</div>";
     }
 
@@ -60,7 +60,7 @@
       while (dates.length < 18) { if (d.getDay() !== 5) dates.push(new Date(d)); d.setDate(d.getDate() + 1); }
     } else dates = U.upcoming(o, 6);
 
-    if (!dates.length) { el.innerHTML = html + '<p class="muted">There are no upcoming dates listed right now.</p>' + interestHTML(o); U.initForms(); return; }
+    if (!dates.length) { $("#to-review").classList.add("hidden"); el.innerHTML = html + '<p class="muted">There are no upcoming dates listed right now.</p>' + interestHTML(o); U.initForms(); return; }
 
     html += '<h3 style="font-size:1.3rem">' + (o.mode === "request" ? "Preferred date" : "Choose a date") + '</h3><div class="slots" style="margin-bottom:28px">' + dates.map(function (dt) {
       var v = U.iso(dt);
@@ -74,7 +74,7 @@
       }).join("") + '</div><p class="muted" style="font-size:.9rem;margin-top:14px">This is a request. You’ll receive an update when the time and venue have been checked.</p>';
     } else {
       state.time = o.time ? o.time + " Cairo time" : null;
-      html += '<ul class="details"><li><strong>Time</strong><span>' + (o.time ? esc(o.time) + " Cairo time" : esc(o.duration || "")) + "</span></li><li><strong>Where</strong><span>" + (o.format ? esc(o.format) : tbc("Venue or online access")) + "</span></li></ul>";
+      html += '<ul class="details"><li><strong>Time</strong><span>' + (o.time ? esc(o.time) + " Cairo time" : esc(o.duration || "")) + "</span></li><li><strong>Where</strong><span>" + (o.format ? esc(o.format) : LATER) + "</span></li></ul>";
     }
     el.innerHTML = html;
     if (o.mode === "fixed" && dates.length === 1 && !state.date) { state.date = U.iso(dates[0]); $("#d-" + state.date).checked = true; }
@@ -106,7 +106,7 @@
     var o = off(state.offering), d = state.date ? U.parseISO(state.date) : null;
     var dateText = o.mode === "fixed" ? o.dateLabel : (d ? U.fmtDate(d) : "");
     var timeText = state.time ? (o.mode === "request" ? state.time + " Cairo time" : state.time) : "";
-    var where = state.format === "Online" ? "Online — joining link sent on confirmation" : (o.format && o.format !== "In person" ? esc(o.format) : tbc("Venue"));
+    var where = state.format === "Online" ? "Online — joining link sent on confirmation" : (o.format && o.format !== "In person" ? esc(o.format) : LATER);
     $("#review-intro").innerHTML = "You’re requesting <strong>" + esc(o.name) + "</strong> on <strong>" + esc(dateText) + "</strong>" + (timeText ? " at <strong>" + esc(timeText) + "</strong>" : "") + ". Review the location, fee and cancellation terms before continuing.";
     $("#review-summary").innerHTML =
       "<div><dt>Offering</dt><dd>" + esc(o.name) + "</dd></div>" +

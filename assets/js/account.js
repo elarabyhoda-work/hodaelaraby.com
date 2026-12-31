@@ -1,7 +1,7 @@
 /* ŪSET — My Account: bookings & payment status, programs, course access, payments, orders. */
 (function () {
   "use strict";
-  var U = window.USET, $ = U.$, esc = U.esc, tbc = U.tbc;
+  var U = window.USET, $ = U.$, esc = U.esc;
 
   var STATUS = {
     requested: { cls: "requested", label: "Request received" },
@@ -16,28 +16,25 @@
     if (!b.date) return "Date to be confirmed";
     return U.fmtDate(U.parseISO(b.date)) + (b.time ? " · " + b.time + (/Cairo/.test(b.time) ? "" : " Cairo time") : "");
   }
-  function amount(b) { return b.fee == null ? tbc("amount") : esc(U.money(b.fee)); }
 
   function bookingCard(b, highlight) {
     var s = STATUS[b.status] || STATUS.requested;
-    var free = b.fee === 0;
     var h = '<article class="panel" id="b-' + esc(b.ref) + '"' + (highlight ? ' style="box-shadow:0 0 0 2px var(--clay)"' : "") + ">" +
       '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span class="status ' + s.cls + '">' + s.label + '</span><span class="muted" style="font-size:.85rem">Ref. ' + esc(b.ref) + "</span></div>" +
       '<h3 style="margin-top:1rem">' + esc(b.offering) + "</h3>" +
       '<p class="muted">' + esc(when(b)) + (b.format ? " · " + esc(b.format) : "") + "</p>";
 
     if (b.status === "confirmed") {
-      h += "<p>Your place is confirmed for <strong>" + esc(b.offering) + "</strong> on <strong>" + esc(when(b)) + "</strong>. Here are your venue directions or joining link, what to bring and how to contact us.</p>" +
-        '<div class="summary"><div><span class="k">' + (b.format === "Online" ? "Joining link" : "Venue directions") + '</span><span class="v">' + tbc(b.format === "Online" ? "Joining link" : "Venue directions") + '</span></div><div><span class="k">What to bring</span><span class="v">' + tbc("What to bring") + "</span></div></div>";
+      h += "<p>Your place is confirmed for <strong>" + esc(b.offering) + "</strong> on <strong>" + esc(when(b)) + "</strong>. We’ll send your venue directions or joining link and what to bring.</p>";
     } else if (b.status === "verifying") {
       h += "<p>Your receipt has been received. Your payment is awaiting verification.</p>" +
         '<div class="summary"><div><span class="k">Receipt</span><span class="v">' + esc(b.receipt || "Uploaded") + '</span></div><div><span class="k">Uploaded</span><span class="v">' + esc(new Date(b.receiptAt).toLocaleString("en-GB")) + "</span></div></div>";
     } else if (b.status === "requested") {
       h += "<p>We’ve received your request. You’ll receive an update when the time and venue have been checked.</p>";
-      if (!free) {
+      if (b.fee && U.CONFIG.paymentDetails) {
         h += '<details class="acc" style="border-top:1px solid var(--line)"><summary style="font-size:1.25rem">Payment instructions</summary><div class="acc-body">' +
-          "<p>Your amount due is <strong>" + amount(b) + "</strong>. Follow the payment instructions below and include <strong>" + esc(b.ref) + "</strong> so we can match your payment to your booking.</p>" +
-          '<div class="notice">' + tbc("Bank transfer / InstaPay details") + "</div>" +
+          "<p>Your amount due is <strong>" + esc(U.money(b.fee)) + "</strong>. Follow the payment instructions below and include <strong>" + esc(b.ref) + "</strong> so we can match your payment to your booking.</p>" +
+          '<div class="notice">' + esc(U.CONFIG.paymentDetails) + "</div>" +
           '<form class="form" data-receipt="' + esc(b.ref) + '" novalidate><div class="field"><label for="r-' + esc(b.ref) + '">Transfer receipt (image or PDF)</label><input id="r-' + esc(b.ref) + '" type="file" name="receipt" accept="image/*,.pdf" required><span class="error">Please choose your receipt file.</span></div>' +
           '<button class="btn btn-primary" type="submit">Upload Transfer Receipt</button></form></div></details>';
       }
@@ -89,8 +86,8 @@
       ? orders.map(function (o) {
           return '<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="status awaiting">' + esc(o.paymentStatus) + '</span><span class="muted" style="font-size:.85rem">' + esc(new Date(o.at).toLocaleDateString("en-GB")) + "</span></div>" +
             '<h3 style="margin-top:1rem">Order ' + esc(o.number) + "</h3>" +
-            '<ul class="details">' + o.items.map(function (i) { return "<li><strong>" + (i.name === "[Blend name]" ? tbc("Blend name") : esc(i.name)) + "</strong><span>× " + i.qty + "</span></li>"; }).join("") +
-            "<li><strong>Delivery</strong><span>" + esc(o.customer.city + ", " + o.customer.country) + " · " + tbc("Delivery estimate") + "</span></li></ul></div>";
+            '<ul class="details">' + o.items.map(function (i) { return "<li><strong>" + (i.name === "[Blend name]" ? "ŪSET Essence blend" : esc(i.name)) + "</strong><span>× " + i.qty + "</span></li>"; }).join("") +
+            "<li><strong>Delivery</strong><span>" + esc(o.customer.city + ", " + o.customer.country) + "</span></li></ul></div>";
         }).join("")
       : '<p class="muted">No orders yet. <a href="essence.html">Explore ŪSET Essence</a>.</p>';
 

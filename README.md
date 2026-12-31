@@ -17,7 +17,9 @@ Also in `site.js`:
 
 ## Placeholders
 
-Anything still awaiting approved details (fees, venues, the Constitution text, itinerary, policies, blends) has a striped highlight and `[brackets]` on the page. Search the HTML/JS for `tbc` to find them all.
+Anything still awaiting approved details (fees, venues, the Constitution text, itinerary, policies, blends) is hidden from visitors. In the HTML, search for `data-todo`: fill in the text, then delete the `data-todo` attribute to show it. In `site.js`, set the `null` fee, format or blend values, and `CONFIG.paymentDetails` for payment instructions.
+
+When a policy is ready, also delete its “We’re finalising this section” line in `policies.html`.
 
 ## Limits of a static site
 
