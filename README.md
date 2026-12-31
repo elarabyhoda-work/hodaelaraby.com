@@ -8,7 +8,8 @@ Static site (HTML/CSS/JS, no build step) built from `website copy.docx`. Upload 
 |---|---|
 | `whatsapp` | Digits only, e.g. `201001234567`. Turns on the WhatsApp button and links. |
 | `formEndpoint` | The Web app URL of `tools/forms-to-gmail.gs`, a small Google Apps Script that emails every form, booking, receipt and order (with files) to your Gmail. Set-up steps are at the top of that file. **Without it, submissions are only saved in the visitor's browser.** |
-| `email`, `instagram` | Shown in the footer when set. |
+| `email` | Shown in the footer when set. |
+| `social` | Instagram, Facebook, TikTok and YouTube links, shown as icons in the footer and on Contact. |
 
 Also in `site.js`:
 - `OFFERINGS`: sessions, classes, gatherings and retreats with fees (`null` = to be confirmed) and dates.
@@ -35,4 +36,4 @@ My Account, payment status and orders are stored in the visitor's browser. Confi
 
 ## After changing a style or script file
 
-Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231q`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.
+Every page links to `assets/css` and `assets/js` files with a version, such as `style.css?v=20261231r`. Change that version in all pages whenever one of these files changes, so returning visitors don’t see new pages with old styles.

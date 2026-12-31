@@ -575,3 +575,13 @@ details.acc .acc-body { padding: 0 0 24px; color: var(--ink-soft); max-width: 72
 .card.soon, .panel.soon { background: #e8e7e3; border-color: #cfcdc8; }
 .card.soon .card-num, .card.soon .eyebrow { color: #55524d; }
 .status.soon { background: #d6d4cf; color: #45423e; }
+
+/* Social icons */
+.social, .site-footer .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.site-footer .social { margin-top: 1.6rem; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; color: var(--clay); transition: background .2s, color .2s; }
+.social a:hover { background: var(--clay); color: var(--paper); }
+.site-footer .social a { color: #f3e4e4; }
+.site-footer .social a:hover { background: #e6cfcf; color: #4a0f18; }
+.social svg { width: 19px; height: 19px; }
+.contact-social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; font-weight: 500; }
