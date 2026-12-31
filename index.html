@@ -10,17 +10,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <meta name="theme-color" content="#721927">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231h">
 </head>
 <body>
 <header id="site-header"></header>
 <main>
 
   <!-- Announcement: edit the text here, or delete this block to remove it. -->
-  <aside class="announce" aria-label="Announcement">
+  <aside class="announce" aria-label="Announcement" data-launch="2027-01-01T00:00:00+02:00">
     <div class="wrap announce-inner">
-      <p><strong>Happy New Year!</strong><span>Registration for ŪSET Academy opens 1 January 2027.</span></p>
-      <a href="academy.html#foundation">Register your interest →</a>
+      <p><strong>Happy New Year!</strong><span data-launch-text>Registration for ŪSET Academy opens 1 January 2027.</span></p>
+      <div class="countdown" role="timer" aria-label="Time until registration opens" hidden>
+        <div><b data-u="d">0</b><small>days</small></div><div><b data-u="h">00</b><small>hours</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>sec</small></div>
+      </div>
+      <a href="academy.html#foundation" data-launch-link>Register your interest →</a>
     </div>
   </aside>
 
@@ -167,6 +170,29 @@
 
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/site.js?v=20261231g"></script>
+<script src="assets/js/site.js?v=20261231h"></script>
+<script>
+  /* Launch countdown: the date is in data-launch above (Cairo time). At zero the text changes to "now open". */
+  (function () {
+    var box = document.querySelector("[data-launch]"), clock = box.querySelector(".countdown"), end = Date.parse(box.getAttribute("data-launch")), timer;
+    function set(u, n) { clock.querySelector('[data-u="' + u + '"]').textContent = u === "d" || n > 9 ? n : "0" + n; }
+    function tick() {
+      var left = Math.ceil((end - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(timer);
+        clock.hidden = true;
+        box.querySelector("[data-launch-text]").textContent = "Registration for ŪSET Academy is now open.";
+        box.querySelector("[data-launch-link]").textContent = "Register now →";
+        return;
+      }
+      var days = Math.floor(left / 86400);
+      set("d", days); set("h", Math.floor(left / 3600) % 24); set("m", Math.floor(left / 60) % 60); set("s", left % 60);
+      clock.querySelector('[data-u="d"]').parentNode.hidden = days === 0;
+      clock.hidden = false;
+    }
+    timer = setInterval(tick, 1000);
+    tick();
+  })();
+</script>
 </body>
 </html>
