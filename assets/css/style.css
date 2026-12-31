@@ -135,8 +135,10 @@ section.tight { padding: clamp(40px, 6vw, 72px) 0; }
 .bag-count[data-count="0"] { display: none; }
 .header-actions .btn { padding: .75em 1.3em; margin-left: 6px; }
 .menu-toggle { display: none; }
+.main-nav .nav-link, .btn-book { white-space: nowrap; }
+@media (min-width: 1181px) { .main-nav > ul { align-items: center; } .main-nav a.nav-link, .main-nav button.nav-link { padding: 10px 9px; font-size: .86rem; } .logo-img { max-width: none; } }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--sand); }
   .menu-toggle { display: inline-flex; }
   .main-nav { position: fixed; inset: 78px 0 0 0; background: var(--sand); flex-direction: column; align-items: stretch; padding: 16px 24px 40px; overflow-y: auto; transform: translateX(100%); transition: transform .3s ease; visibility: hidden; }
@@ -170,6 +172,10 @@ section.tight { padding: clamp(40px, 6vw, 72px) 0; }
 .arch.nile { background: radial-gradient(130% 90% at 50% 115%, #d9c68f 0%, #8d9a6c 38%, #36472a 78%, #26331d 100%); }
 .arch.sand { background: radial-gradient(120% 90% at 50% 105%, #f8f2dc 0%, #e4d29f 40%, #b79755 80%, #94773d 100%); }
 .arch.dusk { background: radial-gradient(120% 90% at 30% 100%, #f6e2e4 0%, #d9a0aa 35%, #bf6d7d 62%, #721927 100%); }
+/* Photo inside the arch */
+.arch-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.hero-photo { position: relative; max-width: 420px; margin: 0 auto; }
+.practice-num { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 2.4rem; line-height: 1; margin-bottom: .6rem; }
 /* Brand ornate frame (from the ŪSET elements set) as an image mask */
 .framed { -webkit-mask: url(../img/frame.png) center / 100% 100% no-repeat; mask: url(../img/frame.png) center / 100% 100% no-repeat; border-radius: 0; aspect-ratio: 780 / 721; }
 

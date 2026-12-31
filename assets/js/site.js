@@ -118,12 +118,12 @@
       { label: "The Story of ŪSET", href: "story.html" },
       { label: "The SomaSet™ Method", href: "method.html" }
     ] },
-    { label: "Private Sessions", href: "sessions.html" },
+    { label: "Sessions", href: "sessions.html" },
     { label: "Programs", href: "programs.html" },
     { label: "Retreats", href: "retreats.html" },
     { label: "Academy", href: "academy.html" },
     { label: "Essence", href: "essence.html" },
-    { label: "Journal", href: "journal.html" },
+    { label: "Resources", href: "resources.html" },
     { label: "Contact", href: "contact.html" }
   ];
 
@@ -195,7 +195,7 @@
             '<button class="btn btn-primary" type="submit">Sign Me Up</button></form>' +
         "</div>" +
         '<div><h4>Work with Hoda</h4><ul><li><a href="sessions.html">Private Sessions</a></li><li><a href="programs.html">Programs</a></li><li><a href="programs.html#flow">Class Schedule</a></li><li><a href="retreats.html">Retreats</a></li><li><a href="academy.html">ŪSET Academy</a></li><li><a href="book.html">Book Now</a></li></ul></div>' +
-        '<div><h4>Explore</h4><ul><li><a href="about.html">Meet Hoda</a></li><li><a href="story.html">The Story of ŪSET</a></li><li><a href="method.html">The SomaSet™ Method</a></li><li><a href="essence.html">ŪSET Essence</a></li><li><a href="journal.html">Journal</a></li><li><a href="contact.html">Contact</a></li>' + contactBits.join("") + "</ul></div>" +
+        '<div><h4>Explore</h4><ul><li><a href="about.html">Meet Hoda</a></li><li><a href="story.html">The Story of ŪSET</a></li><li><a href="method.html">The SomaSet™ Method</a></li><li><a href="essence.html">ŪSET Essence</a></li><li><a href="resources.html">Resources</a></li><li><a href="contact.html">Contact</a></li>' + contactBits.join("") + "</ul></div>" +
         '<div><h4>Policies</h4><ul><li><a href="policies.html#booking">Booking &amp; Cancellation</a></li><li><a href="policies.html#payments">Payments &amp; Refunds</a></li><li><a href="policies.html#shipping">Shipping &amp; Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#terms">Terms of Use</a></li><li><a href="policies.html#scope">About the scope of the work</a></li></ul></div>' +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " ŪSET by Hoda El Araby. All rights reserved.</span><span>SomaSet™ is a trademark of ŪSET.</span></div></div>";
