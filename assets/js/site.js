@@ -43,7 +43,7 @@
   // Dated events for the homepage. The next one is featured under the opening and the following three
   // appear in "Coming up". Each event leaves the page by itself the day after its date.
   var EVENTS = [
-    { date: "2027-01-03", name: "Go With the Flow begins", when: "Sunday 3 January 2027 · 9:00–9:45 am Cairo time", where: "Live online on Zoom", text: "Movement classes every Sunday, Monday, Wednesday and Thursday morning. Join for one class or take a class pass.", img: "session-flow-breath.jpg", page: "programs.html#flow", cta: "See the Classes", wa: "Hello ŪSET, I’d like to join Go With the Flow." },
+    { date: "2027-01-03", name: "Go With the Flow begins", when: "Sunday 3 January 2027 · 9:00–9:45 am Cairo time", where: "Live online on Zoom", text: "Movement classes every Sunday, Monday, Wednesday and Thursday morning. Join for one class or take a class pass.", img: "session-flow-breath.jpg", pos: "50% 8%", page: "programs.html#flow", cta: "See the Classes", wa: "Hello ŪSET, I’d like to join Go With the Flow." },
     { date: "2027-01-09", name: "Nubia Retreat · Bet Geddeti", when: "9–13 January 2027", where: "Ayu Jidda Nubian House, Aswan", text: "Four nights in Nubia with somatic practice, shared meals and time on the Nile.", img: "nubia-palms.jpg", page: "retreats.html#nubia", cta: "See the Retreat", wa: "BET GEDDETI. Hello ŪSET, I’d like to request a place on the Nubia Retreat, 9–13 January 2027." },
     { date: "2027-01-17", name: "The Thread · Unclenched from Jaw to Pelvis", when: "17 January – 7 February 2027 · Sundays, 6–9 pm Cairo time", where: "Hudour, New Cairo", text: "A four-week somatic journey for twelve women, to feel more at ease in your body and understand your tension.", img: "hoda-talking.jpg", page: "programs.html#thread", cta: "See The Thread", wa: "Hello ŪSET, I’d like to reserve a place in The Thread, 17 January – 7 February 2027." },
     { date: "2027-03-18", name: "The Embodied Human · Foundation", when: "March to July 2027 · Three days a month", where: "In person, New Cairo", text: "Foundational training in somatics, with 12 places in the Founding Cohort.", img: "session-somaset-hands.jpg", page: "embodied-human.html", cta: "See the Training", wa: "Hello ŪSET, I’d like to ask about The Embodied Human Foundation." }
@@ -356,7 +356,7 @@
     var list = EVENTS.filter(function (e) { return e.date >= today; }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
     var classes = OFFERINGS.filter(function (o) { return o.cat === "class"; }).map(function (o) {
       var d = upcoming(o, 1)[0];
-      return { date: iso(d), name: o.name, when: fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time", where: o.format, text: o.desc, img: "session-flow-breath.jpg", page: o.page, cta: "See the Classes", wa: o.wa };
+      return { date: iso(d), name: o.name, when: fmtDate(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + o.time + " Cairo time", where: o.format, text: o.desc, img: "session-flow-breath.jpg", pos: "50% 8%", page: o.page, cta: "See the Classes", wa: o.wa };
     }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
     return { today: today, list: list.concat(list.length < 4 ? classes : []) };
   }
@@ -368,7 +368,7 @@
     if (next && list[0]) {
       var e = list[0], days = Math.round((Date.parse(e.date) - Date.parse(n.today)) / 864e5);
       var left = days === 0 ? "Today" : days === 1 ? "Tomorrow" : "In " + days + " days";
-      next.innerHTML = '<div class="wrap"><div class="next-event"><a class="next-event-photo" href="' + e.page + '" tabindex="-1" aria-hidden="true"><img src="assets/img/' + e.img + '" alt=""></a>' +
+      next.innerHTML = '<div class="wrap"><div class="next-event"><a class="next-event-photo" href="' + e.page + '" tabindex="-1" aria-hidden="true"><img src="assets/img/' + e.img + '" alt=""' + (e.pos ? ' style="object-position:' + e.pos + '"' : "") + '></a>' +
         '<div class="next-event-body"><span class="eyebrow">Next at ŪSET · ' + left + "</span><h2>" + esc(e.name) + '</h2><p class="next-event-when"><strong>' + esc(e.when) + "</strong><br>" + esc(e.where) + "</p><p>" + esc(e.text) + "</p>" +
         '<div class="btn-row"><a class="btn btn-primary" href="' + e.page + '">' + e.cta + '</a><a class="btn btn-secondary" href="' + waLink(e.wa) + '" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></div></div>';
       next.hidden = false;
