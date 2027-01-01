@@ -167,7 +167,12 @@
       { label: "The Story of ŪSET", href: "story.html" },
       { label: "The SomaSet™ Method", href: "method.html" }
     ] },
-    { label: "Sessions", href: "sessions.html" },
+    { label: "Sessions", children: [
+      { label: "All Sessions", href: "sessions.html" },
+      { label: "SomaSet™ Session", href: "sessions.html#somaset" },
+      { label: "RESET Session", href: "sessions.html#reset" },
+      { label: "Go With the Flow — One-to-One", href: "sessions.html#private-flow" }
+    ] },
     { label: "Programs", children: [
       { label: "All Programs", href: "programs.html" },
       { label: "The Thread", href: "the-thread.html" },
@@ -177,7 +182,12 @@
       { label: "Sacred Lounge", href: "sacred-lounge.html" },
       { label: "Seasonal Journeys", href: "seasonal-journeys.html" }
     ] },
-    { label: "Retreats", href: "retreats.html" },
+    { label: "Retreats", children: [
+      { label: "All Retreats", href: "retreats.html" },
+      { label: "Nubia", href: "retreats.html#nubia" },
+      { label: "Sahel Annual Retreat", href: "retreats.html#sahel" },
+      { label: "Past Retreats", href: "retreats.html#past" }
+    ] },
     { label: "Academy", children: [
       { label: "ŪSET Academy", href: "academy.html" },
       { label: "The Embodied Human", href: "embodied-human.html" },
@@ -208,7 +218,7 @@
     var page = currentPage();
     var items = NAV.map(function (n) {
       if (n.children) {
-        var active = n.children.some(function (c) { return c.href === page; });
+        var active = n.children.some(function (c) { return c.href.split("#")[0] === page; });
         return '<li class="has-sub' + (active ? " active" : "") + '"><button class="nav-link" type="button" aria-expanded="false">' + n.label + '</button><ul class="sub-menu">' +
           n.children.map(function (c) { return '<li><a href="' + c.href + '">' + c.label + "</a></li>"; }).join("") + "</ul></li>";
       }
@@ -238,6 +248,12 @@
       b.addEventListener("click", function () {
         var li = b.parentNode, open = li.classList.toggle("open");
         b.setAttribute("aria-expanded", open);
+      });
+    });
+    $$(".sub-menu a", el).forEach(function (a) {
+      a.addEventListener("click", function () {
+        $$(".has-sub.open", el).forEach(function (li) { li.classList.remove("open"); $("button", li).setAttribute("aria-expanded", "false"); });
+        if (document.body.classList.contains("nav-open")) toggle.click();
       });
     });
     document.addEventListener("click", function (e) {
