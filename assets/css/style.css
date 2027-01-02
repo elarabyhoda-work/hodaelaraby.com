@@ -79,6 +79,7 @@ section.tight { padding: clamp(40px, 6vw, 72px) 0; }
 .bg-nile { background: var(--nile); color: #f6ecea; }
 .bg-nile h1, .bg-nile h2, .bg-nile h3 { color: #fff; }
 .bg-nile .eyebrow { color: #e3cd96; }
+.eyebrow-strong { font-weight: 700; font-size: .95rem; }
 .bg-nile .lead, .bg-nile .muted { color: #efd9d8; }
 .center { text-align: center; }
 .center .btn-row { justify-content: center; }
