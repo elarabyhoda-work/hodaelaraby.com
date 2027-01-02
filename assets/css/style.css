@@ -51,7 +51,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
 h4 { font-size: 1.25rem; }
 p { margin: 0 0 1.1em; }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.28rem); color: var(--ink-soft); line-height: 1.65; }
-.eyebrow { font-family: var(--sans); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: var(--clay); font-weight: 500; margin-bottom: 1rem; display: block; }
+.eyebrow { font-family: var(--sans); font-size: .95rem; letter-spacing: .2em; text-transform: uppercase; color: var(--clay); font-weight: 700; margin-bottom: 1rem; display: block; }
 .muted { color: var(--muted); }
 em.soft { font-family: var(--serif); font-style: italic; font-size: 1.15em; }
 [lang="ar"] { font-family: var(--arabic); direction: rtl; unicode-bidi: isolate; letter-spacing: 0; }
@@ -79,7 +79,6 @@ section.tight { padding: clamp(40px, 6vw, 72px) 0; }
 .bg-nile { background: var(--nile); color: #f6ecea; }
 .bg-nile h1, .bg-nile h2, .bg-nile h3 { color: #fff; }
 .bg-nile .eyebrow { color: #e3cd96; }
-.eyebrow-strong { font-weight: 700; font-size: .95rem; }
 .bg-nile .lead, .bg-nile .muted { color: #efd9d8; }
 .center { text-align: center; }
 .center .btn-row { justify-content: center; }
