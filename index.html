@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#721927">
-  <link rel="stylesheet" href="assets/css/style.css?v=20270101a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102a">
 </head>
 <body>
 <header id="site-header"></header>
@@ -21,7 +21,7 @@
   <!-- Announcement: edit the text here, or delete this block to remove it. -->
   <aside class="announce" aria-label="Announcement" data-launch="2027-01-01T00:00:00+02:00">
     <div class="wrap announce-inner">
-      <p><strong>Happy New Year!</strong><span data-launch-text>Registration for ŪSET Academy opens 1 January 2027.</span></p>
+      <p><strong>Happy New Year!</strong><span data-launch-text>The Foundation Training is now open.</span></p>
       <div class="countdown" role="timer" aria-label="Time until registration opens" hidden>
         <div><b data-u="d">0</b><small>days</small></div><div><b data-u="h">00</b><small>hours</small></div><div><b data-u="m">00</b><small>min</small></div><div><b data-u="s">00</b><small>sec</small></div>
       </div>
@@ -175,7 +175,7 @@
 
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/site.js?v=20270101a"></script>
+<script src="assets/js/site.js?v=20270102a"></script>
 <script>
   /* Launch countdown: the date is in data-launch above (Cairo time). At zero the banner stays and the timer becomes a "Register now" button. */
   (function () {
@@ -186,7 +186,7 @@
       if (left <= 0) {
         clearInterval(timer);
         clock.hidden = true;
-        box.querySelector("[data-launch-text]").textContent = "Registration for ŪSET Academy is now open.";
+        box.querySelector("[data-launch-text]").textContent = "The Foundation Training is now open.";
         var link = box.querySelector("[data-launch-link]");
         link.textContent = "Register now";
         link.className = "btn announce-btn";
